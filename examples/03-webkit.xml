@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="WebKit" tests="6" failures="2" errors="0" skipped="0" aborted="1">
+  <testcase classname="checkout" name="applies_discount" time="0.255"/>
+  <testcase classname="orders" name="exports_pdf" time="0.95"><failure>Incorrect dimensions</failure></testcase>
+  <testcase classname="search" name="renders" time="0.340"><failure>Missing results</failure></testcase>
+  <testcase classname="checkout" name="uses_wallet" time="0.084"><aborted/></testcase>
+  <testcase classname="search" name="finds_by_sku" time="0.11"/>
+  <testcase classname="cart" name="updates_qty" time="0.092"/>
+</testsuite>

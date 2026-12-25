@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.lab/
+*.tgz
+*.log
+*.local
+.env*
+coverage/
+.DS_Store
+*.xml
+!examples/*.xml
+mapping.json
+*.zip

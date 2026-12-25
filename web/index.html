@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Caseferry · JUnit preflight</title>
+<link rel="icon" href="data:,">
+<style>/* CSS */</style>
+</head>
+<body>
+<header><div class="container nav">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="#284fc5"/><path d="M7 11h10l3-4h7v6H7zm0 5h22l-4 7H11z" fill="#fff"/>
+    <path d="M7 27q3-3 6 0t6 0 6 0q2 1.4 4 0" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>
+  Caseferry</div>
+  <span class="sub">JUnit XML</span>
+  <div class="grow"></div>
+  <span class="local" id="privacy"></span>
+  <button class="quiet" id="lang"></button>
+  <button class="quiet" id="help"></button>
+</div></header>
+<main class="container">
+  <div class="title">
+    <div class="titles"><h1 id="heading"></h1><span class="sample" id="sample"></span></div>
+    <div class="actions"><button class="btn" id="export" disabled></button><button class="btn blue" id="import"></button></div>
+  </div>
+  <input type="file" id="picker" multiple accept=".xml,text/xml,application/xml" hidden>
+  <div id="notice" role="status"></div>
+  <section class="panel hero" aria-labelledby="overview">
+    <div id="metrics"></div>
+    <div id="chart"></div>
+  </section>
+  <section class="panel" id="settings" aria-label="Inputs"></section>
+  <section class="panel" id="detail" aria-label="Results">
+    <div class="toolbar">
+      <nav id="tabs"></nav>
+      <div class="searchbox"><span id="searchicon"></span><input type="search" id="search" autocomplete="off"></div>
+    </div>
+    <div id="rows"></div>
+    <div id="pager"></div>
+  </section>
+  <footer><span>Caseferry &nbsp; v0.1.0</span><span id="foot"></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div id="modalBody"></div></dialog>
+<div class="drop" hidden></div>
+<noscript>Caseferry requires JavaScript. This document works offline.</noscript>
+<script>/* SCRIPT */</script>
+<!-- notices -->
+</body>
+</html>

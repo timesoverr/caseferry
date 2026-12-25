@@ -1,0 +1,23 @@
+name: Caseferry JUnit preflight
+description: Detect failure records at risk when CI merges JUnit XML. Requires Node.js 20 or newer.
+inputs:
+  reports:
+    description: Single report file or directory relative to the workspace
+    required: true
+  key:
+    description: Match by class (classname and name) or name
+    default: class
+  fail-on:
+    description: "Select a policy: hidden, order, collision, failure, warning or never"
+    default: hidden
+runs:
+  using: composite
+  steps:
+    - name: Inspect JUnit XML
+      shell: bash
+      env:
+        CF_REPORTS: ${{ inputs.reports }}
+        CF_KEY: ${{ inputs.key }}
+        CF_GATE: ${{ inputs.fail-on }}
+      run: |
+        node "$GITHUB_ACTION_PATH/caseferry.cjs" --key="$CF_KEY" --fail-on="$CF_GATE" -- "$CF_REPORTS"

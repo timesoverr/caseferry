@@ -1,0 +1,35 @@
+name: Report a bug
+description: Show a mismatch in a JUnit report or a problem using Caseferry.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use invented test names and values. Never attach production reports,
+        private logs, screenshots with real paths, credentials or customer data.
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the Caseferry version or commit, OS, Node or browser version and XML producer if known.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the CLI flags or browser settings, file order and the CI viewer you are comparing against.
+    validations:
+      required: true
+  - type: textarea
+    id: xml
+    attributes:
+      label: Minimal synthetic JUnit XML
+      description: Keep only the elements needed to reproduce the behavior.
+      render: xml
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and observed behavior
+      description: Include relevant counts, case identities or exit codes.
+    validations:
+      required: true

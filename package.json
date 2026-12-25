@@ -1,0 +1,43 @@
+{
+  "name": "caseferry",
+  "version": "0.1.0",
+  "description": "Find JUnit failures at risk of disappearing when CI merges test reports.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "caseferry": "bin/caseferry.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "src",
+    "bin",
+    "THIRD_PARTY_NOTICES",
+    "docs/integrations.md",
+    "examples",
+    "README.zh-CN.md"
+  ],
+  "keywords": [
+    "junit",
+    "junit-xml",
+    "gitlab-ci",
+    "github-actions",
+    "test-report",
+    "ci"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/audit.test.js test/cli.test.js test/parse.test.js",
+    "build": "node scripts/build.js",
+    "action:sync": "node scripts/build.js --sync-action",
+    "demo": "node bin/caseferry.js --fail-on never examples",
+    "test:reports": "node scripts/self-check.js"
+  },
+  "dependencies": {
+    "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

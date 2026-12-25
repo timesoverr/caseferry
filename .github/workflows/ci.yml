@@ -1,0 +1,36 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.os }} / Node ${{ matrix.node }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+      - run: npm ci
+      - run: npm run build -- --check-action
+      - run: npm test
+      - run: npm run test:reports
+      - run: node dist/caseferry.cjs --fail-on never examples
+      - uses: ./action
+        with:
+          reports: examples
+          fail-on: never
+      - name: Verify the standalone HTML exists
+        run: node -e "if (!require('node:fs').statSync('dist/caseferry.html').size) process.exit(1)"

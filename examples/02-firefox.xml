@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6">
+  <testsuite name="Firefox" tests="6" failures="1" errors="1">
+    <testcase classname="checkout" name="applies_discount" time="1.41"><failure>Incorrect total</failure></testcase>
+    <testcase classname="account" name="saves_address" time="2.61"><error>Timeout</error></testcase>
+    <testcase classname="help" name="opens_search" time="0.782"><flakyFailure>Retry</flakyFailure></testcase>
+    <testcase classname="profile" name="renders" time="0.111"/>
+    <testcase classname="account" name="changes_email" time="0.08"/>
+    <testcase classname="cart" name="removes_item" time="0.045"/>
+  </testsuite>
+</testsuites>

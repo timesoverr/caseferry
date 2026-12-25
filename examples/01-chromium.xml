@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Chromium" tests="6" failures="0" errors="0" skipped="1">
+  <testcase classname="checkout" name="applies_discount" time="0.128"/>
+  <testcase classname="account" name="saves_address" time="0.211"/>
+  <testcase classname="orders" name="exports_pdf" time="0.692"/>
+  <testcase classname="help" name="opens_search" time="0.219"/>
+  <testcase classname="home" name="renders" time="0.034"/>
+  <testcase classname="orders" name="prints_invoice" time="0"><skipped/></testcase>
+</testsuite>
