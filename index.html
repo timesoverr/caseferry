@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Caseferry · JUnit preflight</title>
+<link rel="icon" href="data:,">
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f4f6f9;
+  --line: #e0e5ec;
+  --ink: #142034;
+  --sub: #57667e;
+  --blue: #264fc6;
+  --red: #c04425;
+  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font:
+    14px/1.45 'Inter',
+    'Segoe UI',
+    system-ui,
+    'Microsoft YaHei',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+[hidden] {
+  display: none !important;
+}
+button,
+input,
+select {
+  color: inherit;
+  font: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  padding: 0;
+  background: none;
+  border: 0;
+}
+button:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #84a1ff;
+  outline-offset: 1px;
+}
+.container {
+  width: min(1180px, 92%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.nav,
+.brand,
+.quiet,
+.btn,
+.local,
+.title,
+.titles,
+.actions,
+.stats,
+.settingHead,
+.files,
+.file,
+.toolbar,
+nav,
+.tab,
+.searchbox,
+.badge,
+.sequence,
+.tail,
+.empty,
+.modalTitle,
+.save,
+.confirm,
+.chartTop,
+footer,
+#pager {
+  display: flex;
+  align-items: center;
+}
+.nav {
+  height: 68px;
+  gap: 15px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  gap: 10px;
+}
+.sub {
+  font: 12px var(--mono);
+  color: var(--sub);
+  border-left: 1px solid var(--line);
+  padding: 4px 0 4px 14px;
+}
+.grow {
+  flex: 1;
+}
+.local {
+  font-size: 13px;
+  color: #39725e;
+  gap: 6px;
+  margin-right: 8px;
+}
+.quiet {
+  font-size: 13px;
+  color: var(--sub);
+  font-weight: 550;
+  gap: 6px;
+  border-radius: 6px;
+  min-height: 32px;
+  padding: 0 8px;
+  justify-content: center;
+}
+.quiet:hover:enabled {
+  background: #e9eef6;
+  color: var(--ink);
+}
+.title {
+  justify-content: space-between;
+  margin: 32px 0 21px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.titles {
+  gap: 14px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.3;
+  font-weight: 680;
+}
+html[lang='zh-CN'] h1 {
+  letter-spacing: 0;
+  font-size: 28px;
+}
+.sample {
+  border: 1px solid #d8dfe9;
+  background: #e9edf4;
+  border-radius: 6px;
+  font-size: 12px;
+  padding: 4px 9px;
+  color: var(--sub);
+  font-weight: 550;
+}
+.actions {
+  gap: 10px;
+}
+.btn {
+  padding: 0 16px;
+  gap: 8px;
+  border-radius: 9px;
+  background: white;
+  border: 1px solid #cfd7e4;
+  font-weight: 600;
+  height: 41px;
+  box-shadow: 0 1px 2px #243b690b;
+}
+.btn:hover {
+  background: #f2f6ff;
+}
+.btn.blue {
+  background: var(--blue);
+  color: white;
+  border: 1px solid #1942bc;
+}
+.btn.blue:hover {
+  background: #1a40ad;
+}
+.panel {
+  background: white;
+  border-radius: 15px;
+  border: 1px solid var(--line);
+  margin: 16px 0;
+  box-shadow: 0 2px 4px #16306304;
+}
+.hero {
+  display: grid;
+  grid-template-columns: 44% 56%;
+}
+h2 {
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+#metrics {
+  padding: 26px 30px;
+}
+.big {
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -3px;
+  font-weight: 650;
+  margin: 5px 0 7px;
+  color: #13734f;
+}
+.big.risk {
+  color: var(--red);
+}
+.big span {
+  font-size: 30px;
+  letter-spacing: -1px;
+  font-weight: 500;
+  color: #77849a;
+}
+#metrics p {
+  color: var(--sub);
+  font-size: 14px;
+}
+.stats {
+  padding-top: 18px;
+  margin-top: 19px;
+  border-top: 1px solid var(--line);
+  justify-content: space-between;
+  gap: 8px;
+}
+.stats div {
+  color: var(--sub);
+  font-size: 12px;
+}
+.stats b {
+  color: var(--ink);
+  font-weight: 620;
+  display: block;
+  font-size: 21px;
+  margin-bottom: 3px;
+  line-height: 1.15;
+}
+#chart {
+  padding: 0 32px;
+  border-left: 1px solid var(--line);
+  margin: 26px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.chartTop {
+  justify-content: space-between;
+  color: var(--sub);
+  font-size: 13px;
+}
+.chartTop h2 {
+  color: var(--ink);
+}
+#chart svg {
+  display: block;
+  width: 100%;
+  max-height: 210px;
+  flex: 1;
+}
+#chart text {
+  font-size: 14px;
+  fill: #43516a;
+  font-weight: 510;
+}
+#settings {
+  padding: 16px 24px 20px;
+}
+.settingHead {
+  gap: 12px;
+  margin-bottom: 13px;
+}
+small {
+  font-size: 12px;
+}
+h2 small,
+.tab small {
+  background: #f0f3f7;
+  color: var(--sub);
+  padding: 1px 6px;
+  border-radius: 5px;
+  vertical-align: 2px;
+  margin-left: 4px;
+  font-weight: 550;
+}
+.settingHead label {
+  color: var(--sub);
+  font-size: 13px;
+}
+select {
+  background: white;
+  border-radius: 7px;
+  padding: 7px 12px 7px 10px;
+  border: 1px solid #d6dde7;
+  font: 13px var(--mono);
+}
+.files {
+  gap: 10px;
+  overflow: auto;
+}
+.file {
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 6px 9px;
+  min-width: min(295px, 100%);
+  flex: 1;
+  background: #fafbfd;
+  gap: 6px;
+}
+.file .idx {
+  font: 12px var(--mono);
+  font-weight: bold;
+  background: #e8eeff;
+  color: var(--blue);
+  padding: 5px;
+  border-radius: 5px;
+}
+.filename {
+  font: 13px var(--mono);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-left: 4px;
+  flex: 1;
+}
+.fileN {
+  color: var(--sub);
+  font-size: 12px;
+  padding: 0 8px;
+}
+.file .quiet {
+  width: 27px;
+  padding: 0;
+}
+.orderTip,
+.flip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+}
+.orderTip {
+  margin-top: 12px;
+  color: var(--sub);
+}
+.orderTip svg,
+.flip svg {
+  flex: none;
+}
+.flip {
+  color: var(--blue);
+  background: #edf2ff;
+  padding: 11px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  text-align: left;
+  max-width: 100%;
+}
+.toolbar {
+  border-bottom: 1px solid var(--line);
+  padding: 0 24px;
+  justify-content: space-between;
+  gap: 14px;
+}
+nav {
+  gap: 24px;
+  overflow: auto;
+}
+.tab {
+  height: 64px;
+  white-space: nowrap;
+  gap: 3px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--sub);
+  border-bottom: 2px solid transparent;
+  padding-top: 2px;
+}
+.tab[aria-pressed='true'] {
+  color: var(--blue);
+  border-color: var(--blue);
+}
+.tab:hover {
+  color: var(--blue);
+}
+.tab[aria-pressed='true'] small {
+  background: #e8efff;
+  color: var(--blue);
+}
+.searchbox {
+  position: relative;
+  color: var(--sub);
+}
+#searchicon {
+  display: flex;
+  position: absolute;
+  left: 11px;
+  pointer-events: none;
+}
+#search {
+  width: 216px;
+  height: 34px;
+  border-radius: 8px;
+  padding: 0 10px 0 33px;
+  border: 1px solid var(--line);
+  background: #fcfdff;
+  font-size: 13px;
+  color: var(--ink);
+}
+.record {
+  display: grid;
+  grid-template-columns: 1.14fr 1.12fr 0.65fr 18px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  gap: 15px;
+  padding: 15px 25px;
+  overflow-wrap: anywhere;
+}
+.record.single {
+  grid-template-columns: 1.1fr 0.7fr 1fr 90px;
+}
+.record + .record,
+.warning + .warning {
+  border-top: 1px solid #e8ecf2;
+}
+button.record:hover {
+  background: #f5f8fe;
+}
+.record:last-child {
+  border-radius: 0 0 14px 14px;
+}
+.test {
+  display: grid;
+  gap: 3px;
+}
+.test b {
+  font: 600 14px var(--mono);
+  white-space: pre-wrap;
+}
+.test span,
+.tail,
+.duration {
+  font-size: 12px;
+  color: var(--sub);
+}
+.sequence {
+  gap: 8px;
+  color: #78859c;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  gap: 5px;
+  background: #f1f3f7;
+  color: #525d70;
+  padding: 4px 9px;
+  border-radius: 6px;
+  width: fit-content;
+}
+.badge:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 8px;
+}
+.passed {
+  color: #13734f;
+  background: #e6f6ed;
+}
+.failed,
+.error {
+  color: #b63b20;
+  background: #ffede8;
+}
+.unknown,
+.aborted {
+  color: #8d5c04;
+  background: #fff4d5;
+}
+.tail {
+  gap: 6px;
+  justify-content: flex-end;
+  font-size: 13px;
+}
+.tail.red {
+  color: var(--red);
+  font-weight: 600;
+}
+.mono {
+  font-family: var(--mono);
+  text-align: right;
+  unicode-bidi: plaintext;
+}
+.warning {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px;
+  overflow-wrap: anywhere;
+}
+.warning svg {
+  color: #98670e;
+}
+.warning p {
+  color: var(--sub);
+  margin-top: 4px;
+}
+.empty {
+  height: 120px;
+  justify-content: center;
+  color: var(--sub);
+  gap: 10px;
+}
+#pager:not(:empty) {
+  justify-content: center;
+  gap: 20px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+}
+footer {
+  justify-content: space-between;
+  padding: 4px 0 28px;
+  font-size: 12px;
+  gap: 15px;
+  color: var(--sub);
+}
+#notice:not(:empty) {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #e6edfc;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+#notice.errorMsg {
+  background: #ffe8e1;
+  color: #97321c;
+}
+dialog {
+  width: min(94%, 540px);
+  border: 0;
+  border-radius: 16px;
+  padding: 25px;
+  color: var(--ink);
+  box-shadow: 0 18px 80px #1b2c4440;
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #15213860;
+}
+.modalTitle,
+.save {
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.modalTitle h2 {
+  font-size: 21px;
+  min-width: 0;
+}
+dialog p {
+  line-height: 1.65;
+  color: var(--sub);
+  margin: 8px 0 16px;
+}
+.trace {
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.trace div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.trace div span:last-child {
+  color: var(--sub);
+  font: 13px var(--mono);
+}
+.trace p {
+  margin: 5px 0;
+  font-size: 13px;
+}
+.trace code {
+  color: var(--blue);
+}
+.save {
+  border: 1px solid var(--line);
+  width: 100%;
+  padding: 10px 14px;
+  text-align: left;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.save:hover {
+  background: #f5f8ff;
+  border-color: #bdd0f9;
+}
+.save small {
+  display: block;
+  font-weight: 400;
+  color: var(--sub);
+}
+.confirm {
+  color: #13734f;
+  font-weight: 600;
+  margin-bottom: 14px;
+  gap: 6px;
+}
+.drop {
+  position: fixed;
+  inset: 8px;
+  border: 3px dashed var(--blue);
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: #f2f6fff7;
+  pointer-events: none;
+  font-size: 24px;
+  font-weight: 650;
+  color: var(--blue);
+}
+@media (max-width: 980px) {
+  #metrics,
+  #chart {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .hero {
+    grid-template-columns: 45% 55%;
+  }
+  .stats div {
+    font-size: 11px;
+  }
+  .toolbar {
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 0 16px;
+  }
+  .searchbox {
+    padding: 8px 0;
+  }
+  nav {
+    gap: 16px;
+  }
+  .record {
+    padding: 14px 16px;
+    gap: 10px;
+    grid-template-columns: 1fr 1.4fr 0.65fr 16px;
+  }
+}
+@media (max-width: 780px) {
+  .hero {
+    display: block;
+  }
+  #metrics {
+    padding: 20px;
+  }
+  #chart {
+    padding: 17px 20px 10px;
+    border: 0;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+  .sub,
+  .local {
+    display: none;
+  }
+  .file {
+    flex: 1;
+    min-width: 100%;
+  }
+  .files {
+    flex-wrap: wrap;
+    max-height: 225px;
+  }
+  .settingHead {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .settingHead .grow {
+    flex: 0;
+    min-width: 0;
+  }
+  .settingHead label {
+    margin-left: auto;
+  }
+  #settings {
+    padding: 14px;
+  }
+  .toolbar {
+    display: block;
+  }
+  nav {
+    gap: 22px;
+  }
+  .tab {
+    height: 51px;
+  }
+  #search {
+    width: 100%;
+  }
+  .searchbox {
+    padding: 10px 0;
+  }
+  .record,
+  .record.single {
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+  }
+  .sequence {
+    grid-column: 1/3;
+    grid-row: 2;
+  }
+  .tail {
+    grid-area: 1/2;
+    max-width: 145px;
+  }
+  .record > svg,
+  .duration {
+    display: none;
+  }
+  .nav {
+    gap: 6px;
+    height: 60px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .title {
+    margin: 20px 0 0;
+  }
+  .panel {
+    margin: 12px 0;
+  }
+  h1,
+  html[lang='zh-CN'] h1 {
+    font-size: 24px;
+  }
+  .big {
+    font-size: 54px;
+  }
+  .stats div {
+    font-size: 12px;
+  }
+  .stats {
+    margin-top: 14px;
+    padding-top: 13px;
+  }
+  #chart svg {
+    max-height: 170px;
+    flex: auto;
+  }
+  footer {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+@media (max-width: 540px) {
+  .title {
+    gap: 12px;
+  }
+  .actions {
+    width: 100%;
+  }
+  .actions .btn {
+    flex: 1;
+    justify-content: center;
+  }
+  .settingHead .grow {
+    flex-basis: 100%;
+    height: 0;
+  }
+  .settingHead label {
+    margin: 0;
+  }
+  .settingHead .reset,
+  select {
+    margin-left: auto;
+  }
+  #chart {
+    padding: 14px 12px 8px;
+  }
+  .chartTop {
+    padding: 0 4px;
+  }
+  #chart text {
+    font-size: 17px;
+  }
+  #metrics {
+    padding: 16px;
+  }
+  .stats div {
+    font-size: 11px;
+  }
+  .nav .quiet {
+    padding: 0 5px;
+  }
+  .tail {
+    max-width: 112px;
+    font-size: 12px;
+  }
+  .test b {
+    font-size: 13px;
+  }
+  .tab {
+    font-size: 13px;
+  }
+  nav {
+    gap: 14px;
+  }
+  .sequence {
+    gap: 5px;
+  }
+  .badge {
+    font-size: 11px;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8px;
+    padding-top: 6px;
+  }
+  .tab {
+    height: 38px;
+    padding-left: 5px;
+    font-size: 14px;
+  }
+  .tab[aria-pressed='true'] {
+    background: #f4f7ff;
+    border-radius: 6px 6px 0 0;
+  }
+}
+</style>
+</head>
+<body>
+<header><div class="container nav">
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+    <rect width="36" height="36" rx="10" fill="#284fc5"/><path d="M7 11h10l3-4h7v6H7zm0 5h22l-4 7H11z" fill="#fff"/>
+    <path d="M7 27q3-3 6 0t6 0 6 0q2 1.4 4 0" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>
+  Caseferry</div>
+  <span class="sub">JUnit XML</span>
+  <div class="grow"></div>
+  <span class="local" id="privacy"></span>
+  <button class="quiet" id="lang"></button>
+  <button class="quiet" id="help"></button>
+</div></header>
+<main class="container">
+  <div class="title">
+    <div class="titles"><h1 id="heading"></h1><span class="sample" id="sample"></span></div>
+    <div class="actions"><button class="btn" id="export" disabled></button><button class="btn blue" id="import"></button></div>
+  </div>
+  <input type="file" id="picker" multiple accept=".xml,text/xml,application/xml" hidden>
+  <div id="notice" role="status"></div>
+  <section class="panel hero" aria-labelledby="overview">
+    <div id="metrics"></div>
+    <div id="chart"></div>
+  </section>
+  <section class="panel" id="settings" aria-label="Inputs"></section>
+  <section class="panel" id="detail" aria-label="Results">
+    <div class="toolbar">
+      <nav id="tabs"></nav>
+      <div class="searchbox"><span id="searchicon"></span><input type="search" id="search" autocomplete="off"></div>
+    </div>
+    <div id="rows"></div>
+    <div id="pager"></div>
+  </section>
+  <footer><span>Caseferry &nbsp; v0.1.0</span><span id="foot"></span></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div id="modalBody"></div></dialog>
+<div class="drop" hidden></div>
+<noscript>Caseferry requires JavaScript. This document works offline.</noscript>
+<script>(()=>{var Se=Object.create;var Vt=Object.defineProperty;var ke=Object.getOwnPropertyDescriptor;var Me=Object.getOwnPropertyNames;var $e=Object.getPrototypeOf,Re=Object.prototype.hasOwnProperty;var Le=(e,t,s)=>()=>{if(s)throw s[0];try{return e&&(t=e(e=0)),t}catch(i){throw s=[i],i}};var lt=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(s){throw t=0,s}};var ye=(e,t,s,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of Me(t))!Re.call(e,n)&&n!==s&&Vt(e,n,{get:()=>t[n],enumerable:!(i=ke(t,n))||i.enumerable});return e};var Ie=(e,t,s)=>(s=e!=null?Se($e(e)):{},ye(t||!e||!e.__esModule?Vt(s,"default",{value:e,enumerable:!0}):s,e));var y,b=Le(()=>{y=[{name:"01-chromium.xml",xml:`<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Chromium" tests="6" failures="0" errors="0" skipped="1">
+  <testcase classname="checkout" name="applies_discount" time="0.128"/>
+  <testcase classname="account" name="saves_address" time="0.211"/>
+  <testcase classname="orders" name="exports_pdf" time="0.692"/>
+  <testcase classname="help" name="opens_search" time="0.219"/>
+  <testcase classname="home" name="renders" time="0.034"/>
+  <testcase classname="orders" name="prints_invoice" time="0"><skipped/></testcase>
+</testsuite>
+`},{name:"02-firefox.xml",xml:`<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="6">
+  <testsuite name="Firefox" tests="6" failures="1" errors="1">
+    <testcase classname="checkout" name="applies_discount" time="1.41"><failure>Incorrect total</failure></testcase>
+    <testcase classname="account" name="saves_address" time="2.61"><error>Timeout</error></testcase>
+    <testcase classname="help" name="opens_search" time="0.782"><flakyFailure>Retry</flakyFailure></testcase>
+    <testcase classname="profile" name="renders" time="0.111"/>
+    <testcase classname="account" name="changes_email" time="0.08"/>
+    <testcase classname="cart" name="removes_item" time="0.045"/>
+  </testsuite>
+</testsuites>
+`},{name:"03-webkit.xml",xml:`<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="WebKit" tests="6" failures="2" errors="0" skipped="0" aborted="1">
+  <testcase classname="checkout" name="applies_discount" time="0.255"/>
+  <testcase classname="orders" name="exports_pdf" time="0.95"><failure>Incorrect dimensions</failure></testcase>
+  <testcase classname="search" name="renders" time="0.340"><failure>Missing results</failure></testcase>
+  <testcase classname="checkout" name="uses_wallet" time="0.084"><aborted/></testcase>
+  <testcase classname="search" name="finds_by_sku" time="0.11"/>
+  <testcase classname="cart" name="updates_qty" time="0.092"/>
+</testsuite>
+`}]});var Gt=lt(p=>{"use strict";b();Object.defineProperty(p,"__esModule",{value:!0});p.CHAR=`	
+\r -퟿-�𐀀-􏿿`;p.S=` 	\r
+`;p.NAME_START_CHAR=":A-Z_a-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-῿‌‍⁰-↏Ⰰ-⿯、-퟿豈-﷏ﷰ-�𐀀-󯿿";p.NAME_CHAR="-"+p.NAME_START_CHAR+".0-9·̀-ͯ‿-⁀";p.CHAR_RE=new RegExp("^["+p.CHAR+"]$","u");p.S_RE=new RegExp("^["+p.S+"]+$","u");p.NAME_START_CHAR_RE=new RegExp("^["+p.NAME_START_CHAR+"]$","u");p.NAME_CHAR_RE=new RegExp("^["+p.NAME_CHAR+"]$","u");p.NAME_RE=new RegExp("^["+p.NAME_START_CHAR+"]["+p.NAME_CHAR+"]*$","u");p.NMTOKEN_RE=new RegExp("^["+p.NAME_CHAR+"]+$","u");var Et=9,Ft=10,_t=13,Tt=32;p.S_LIST=[Tt,Ft,_t,Et];function Pe(e){return e>=Tt&&e<=55295||e===Ft||e===_t||e===Et||e>=57344&&e<=65533||e>=65536&&e<=1114111}p.isChar=Pe;function He(e){return e===Tt||e===Ft||e===_t||e===Et}p.isS=He;function zt(e){return e>=65&&e<=90||e>=97&&e<=122||e===58||e===95||e===8204||e===8205||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}p.isNameStartChar=zt;function Be(e){return zt(e)||e>=48&&e<=57||e===45||e===46||e===183||e>=768&&e<=879||e>=8255&&e<=8256}p.isNameChar=Be});var te=lt(f=>{"use strict";b();Object.defineProperty(f,"__esModule",{value:!0});f.CHAR="-퟿-�𐀀-􏿿";f.RESTRICTED_CHAR="-\b\v\f---";f.S=` 	\r
+`;f.NAME_START_CHAR=":A-Z_a-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-῿‌‍⁰-↏Ⰰ-⿯、-퟿豈-﷏ﷰ-�𐀀-󯿿";f.NAME_CHAR="-"+f.NAME_START_CHAR+".0-9·̀-ͯ‿-⁀";f.CHAR_RE=new RegExp("^["+f.CHAR+"]$","u");f.RESTRICTED_CHAR_RE=new RegExp("^["+f.RESTRICTED_CHAR+"]$","u");f.S_RE=new RegExp("^["+f.S+"]+$","u");f.NAME_START_CHAR_RE=new RegExp("^["+f.NAME_START_CHAR+"]$","u");f.NAME_CHAR_RE=new RegExp("^["+f.NAME_CHAR+"]$","u");f.NAME_RE=new RegExp("^["+f.NAME_START_CHAR+"]["+f.NAME_CHAR+"]*$","u");f.NMTOKEN_RE=new RegExp("^["+f.NAME_CHAR+"]+$","u");var Kt=9,Qt=10,Jt=13,Yt=32;f.S_LIST=[Yt,Qt,Jt,Kt];function Xe(e){return e>=1&&e<=55295||e>=57344&&e<=65533||e>=65536&&e<=1114111}f.isChar=Xe;function Ue(e){return e>=1&&e<=8||e===11||e===12||e>=14&&e<=31||e>=127&&e<=132||e>=134&&e<=159}f.isRestrictedChar=Ue;function qe(e){return e===9||e===10||e===13||e>31&&e<127||e===133||e>159&&e<=55295||e>=57344&&e<=65533||e>=65536&&e<=1114111}f.isCharAndNotRestricted=qe;function We(e){return e===Yt||e===Qt||e===Jt||e===Kt}f.isS=We;function Zt(e){return e>=65&&e<=90||e>=97&&e<=122||e===58||e===95||e===8204||e===8205||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}f.isNameStartChar=Zt;function je(e){return Zt(e)||e>=48&&e<=57||e===45||e===46||e===183||e>=768&&e<=879||e>=8255&&e<=8256}f.isNameChar=je});var se=lt(v=>{"use strict";b();Object.defineProperty(v,"__esModule",{value:!0});v.NC_NAME_START_CHAR="A-Z_a-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-῿‌-‍⁰-↏Ⰰ-⿯、-퟿豈-﷏ﷰ-�𐀀-󯿿";v.NC_NAME_CHAR="-"+v.NC_NAME_START_CHAR+".0-9·̀-ͯ‿-⁀";v.NC_NAME_START_CHAR_RE=new RegExp("^["+v.NC_NAME_START_CHAR+"]$","u");v.NC_NAME_CHAR_RE=new RegExp("^["+v.NC_NAME_CHAR+"]$","u");v.NC_NAME_RE=new RegExp("^["+v.NC_NAME_START_CHAR+"]["+v.NC_NAME_CHAR+"]*$","u");function ee(e){return e>=65&&e<=90||e===95||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}v.isNCNameStartChar=ee;function Ve(e){return ee(e)||e===45||e===46||e>=48&&e<=57||e===183||e>=768&&e<=879||e>=8255&&e<=8256}v.isNCNameChar=Ve});var Te=lt(J=>{"use strict";b();Object.defineProperty(J,"__esModule",{value:!0});J.SaxesParser=J.EVENTS=void 0;var Y=Gt(),ze=te(),It=se(),D=Y.isS,Ge=Y.isChar,et=Y.isNameStartChar,ie=Y.isNameChar,ge=Y.S_LIST,Ke=Y.NAME_RE,Qe=ze.isChar,Je=It.isNCNameStartChar,Ye=It.isNCNameChar,Ze=It.NC_NAME_RE,pt="http://www.w3.org/XML/1998/namespace",Q="http://www.w3.org/2000/xmlns/",ts={__proto__:null,xml:pt,xmlns:Q},es={__proto__:null,amp:"&",gt:">",lt:"<",quot:'"',apos:"'"},m=-1,M=-2,ne=0,ss=1,wt=2,is=3,z=4,ns=5,as=6,rs=7,bt=8,os=9,ls=10,cs=11,hs=12,A=13,ct=14,At=15,us=16,vt=17,ds=18,fs=19,Dt=20,ps=21,ms=22,xs=23,ae=24,Nt=25,ht=26,re=27,gs=28,Cs=29,oe=30,Es=31,Fs=32,U=33,_s=34,St=35,st=36,kt=37,Ts=38,le=39,ce=40,ws=41,he=42,bs=43,As=44,Mt=9,k=10,$t=13,ue=32,de=33,Ce=34,it=38,Ee=39,ut=45,dt=47,vs=59,H=60,G=61,C=62,E=63,Fe=91,K=93,fe=133,pe=8232,ft=e=>e===Ce||e===Ee,_e=[Ce,Ee],Ds=[..._e,Fe,C],Ns=[..._e,H,K],Ss=[G,E,...ge],ks=[...ge,C,it,H];function Lt(e,t,s){switch(t){case"xml":s!==pt&&e.fail(`xml prefix must be bound to ${pt}.`);break;case"xmlns":s!==Q&&e.fail(`xmlns prefix must be bound to ${Q}.`);break;default:}switch(s){case Q:e.fail(t===""?`the default namespace may not be set to ${s}.`:`may not assign a prefix (even "xmlns") to the URI ${Q}.`);break;case pt:switch(t){case"xml":break;case"":e.fail(`the default namespace may not be set to ${s}.`);break;default:e.fail("may not assign the xml namespace to another prefix.")}break;default:}}function Ms(e,t){for(let s of Object.keys(t))Lt(e,s,t[s])}var $s=e=>Ze.test(e),Rs=e=>Ke.test(e),q=0,me=1,Rt=2;J.EVENTS=["xmldecl","text","processinginstruction","doctype","comment","opentagstart","attribute","opentag","closetag","cdata","error","end","ready"];var xe={xmldecl:"xmldeclHandler",text:"textHandler",processinginstruction:"piHandler",doctype:"doctypeHandler",comment:"commentHandler",opentagstart:"openTagStartHandler",attribute:"attributeHandler",opentag:"openTagHandler",closetag:"closeTagHandler",cdata:"cdataHandler",error:"errorHandler",end:"endHandler",ready:"readyHandler"},yt=class{constructor(t){this.opt=t??{},this.fragmentOpt=!!this.opt.fragment;let s=this.xmlnsOpt=!!this.opt.xmlns;if(this.trackPosition=this.opt.position!==!1,this.fileName=this.opt.fileName,s){this.nameStartCheck=Je,this.nameCheck=Ye,this.isName=$s,this.processAttribs=this.processAttribsNS,this.pushAttrib=this.pushAttribNS,this.ns=Object.assign({__proto__:null},ts);let i=this.opt.additionalNamespaces;i!=null&&(Ms(this,i),Object.assign(this.ns,i))}else this.nameStartCheck=et,this.nameCheck=ie,this.isName=Rs,this.processAttribs=this.processAttribsPlain,this.pushAttrib=this.pushAttribPlain;this.stateTable=[this.sBegin,this.sBeginWhitespace,this.sDoctype,this.sDoctypeQuote,this.sDTD,this.sDTDQuoted,this.sDTDOpenWaka,this.sDTDOpenWakaBang,this.sDTDComment,this.sDTDCommentEnding,this.sDTDCommentEnded,this.sDTDPI,this.sDTDPIEnding,this.sText,this.sEntity,this.sOpenWaka,this.sOpenWakaBang,this.sComment,this.sCommentEnding,this.sCommentEnded,this.sCData,this.sCDataEnding,this.sCDataEnding2,this.sPIFirstChar,this.sPIRest,this.sPIBody,this.sPIEnding,this.sXMLDeclNameStart,this.sXMLDeclName,this.sXMLDeclEq,this.sXMLDeclValueStart,this.sXMLDeclValue,this.sXMLDeclSeparator,this.sXMLDeclEnding,this.sOpenTag,this.sOpenTagSlash,this.sAttrib,this.sAttribName,this.sAttribNameSawWhite,this.sAttribValue,this.sAttribValueQuoted,this.sAttribValueClosed,this.sAttribValueUnquoted,this.sCloseTag,this.sCloseTagSawWhite],this._init()}get closed(){return this._closed}_init(){var t;this.openWakaBang="",this.text="",this.name="",this.piTarget="",this.entity="",this.q=null,this.tags=[],this.tag=null,this.topNS=null,this.chunk="",this.chunkPosition=0,this.i=0,this.prevI=0,this.carriedFromPrevious=void 0,this.forbiddenState=q,this.attribList=[];let{fragmentOpt:s}=this;this.state=s?A:ne,this.reportedTextBeforeRoot=this.reportedTextAfterRoot=this.closedRoot=this.sawRoot=s,this.xmlDeclPossible=!s,this.xmlDeclExpects=["version"],this.entityReturnState=void 0;let{defaultXMLVersion:i}=this.opt;if(i===void 0){if(this.opt.forceXMLVersion===!0)throw new Error("forceXMLVersion set but defaultXMLVersion is not set");i="1.0"}this.setXMLVersion(i),this.positionAtNewLine=0,this.doctype=!1,this._closed=!1,this.xmlDecl={version:void 0,encoding:void 0,standalone:void 0},this.line=1,this.column=0,this.ENTITIES=Object.create(es),(t=this.readyHandler)===null||t===void 0||t.call(this)}get position(){return this.chunkPosition+this.i}get columnIndex(){return this.position-this.positionAtNewLine}on(t,s){this[xe[t]]=s}off(t){this[xe[t]]=void 0}makeError(t){var s;let i=(s=this.fileName)!==null&&s!==void 0?s:"";return this.trackPosition&&(i.length>0&&(i+=":"),i+=`${this.line}:${this.column}`),i.length>0&&(i+=": "),new Error(i+t)}fail(t){let s=this.makeError(t),i=this.errorHandler;if(i===void 0)throw s;return i(s),this}write(t){if(this.closed)return this.fail("cannot write after close; assign an onready handler.");let s=!1;t===null?(s=!0,t=""):typeof t=="object"&&(t=t.toString()),this.carriedFromPrevious!==void 0&&(t=`${this.carriedFromPrevious}${t}`,this.carriedFromPrevious=void 0);let i=t.length,n=t.charCodeAt(i-1);!s&&(n===$t||n>=55296&&n<=56319)&&(this.carriedFromPrevious=t[i-1],i--,t=t.slice(0,i));let{stateTable:r}=this;for(this.chunk=t,this.i=0;this.i<i;)r[this.state].call(this);return this.chunkPosition+=i,s?this.end():this}close(){return this.write(null)}getCode10(){let{chunk:t,i:s}=this;if(this.prevI=s,this.i=s+1,s>=t.length)return m;let i=t.charCodeAt(s);if(this.column++,i<55296){if(i>=ue||i===Mt)return i;switch(i){case k:return this.line++,this.column=0,this.positionAtNewLine=this.position,k;case $t:return t.charCodeAt(s+1)===k&&(this.i=s+2),this.line++,this.column=0,this.positionAtNewLine=this.position,M;default:return this.fail("disallowed character."),i}}if(i>56319)return i>=57344&&i<=65533||this.fail("disallowed character."),i;let n=65536+(i-55296)*1024+(t.charCodeAt(s+1)-56320);return this.i=s+2,n>1114111&&this.fail("disallowed character."),n}getCode11(){let{chunk:t,i:s}=this;if(this.prevI=s,this.i=s+1,s>=t.length)return m;let i=t.charCodeAt(s);if(this.column++,i<55296){if(i>31&&i<127||i>159&&i!==pe||i===Mt)return i;switch(i){case k:return this.line++,this.column=0,this.positionAtNewLine=this.position,k;case $t:{let r=t.charCodeAt(s+1);(r===k||r===fe)&&(this.i=s+2)}case fe:case pe:return this.line++,this.column=0,this.positionAtNewLine=this.position,M;default:return this.fail("disallowed character."),i}}if(i>56319)return i>=57344&&i<=65533||this.fail("disallowed character."),i;let n=65536+(i-55296)*1024+(t.charCodeAt(s+1)-56320);return this.i=s+2,n>1114111&&this.fail("disallowed character."),n}getCodeNorm(){let t=this.getCode();return t===M?k:t}unget(){this.i=this.prevI,this.column--}captureTo(t){let{i:s}=this,{chunk:i}=this;for(;;){let n=this.getCode(),r=n===M,l=r?k:n;if(l===m||t.includes(l))return this.text+=i.slice(s,this.prevI),l;r&&(this.text+=`${i.slice(s,this.prevI)}
+`,s=this.i)}}captureToChar(t){let{i:s}=this,{chunk:i}=this;for(;;){let n=this.getCode();switch(n){case M:this.text+=`${i.slice(s,this.prevI)}
+`,s=this.i,n=k;break;case m:return this.text+=i.slice(s),!1;default:}if(n===t)return this.text+=i.slice(s,this.prevI),!0}}captureNameChars(){let{chunk:t,i:s}=this;for(;;){let i=this.getCode();if(i===m)return this.name+=t.slice(s),m;if(!ie(i))return this.name+=t.slice(s,this.prevI),i===M?k:i}}skipSpaces(){for(;;){let t=this.getCodeNorm();if(t===m||!D(t))return t}}setXMLVersion(t){this.currentXMLVersion=t,t==="1.0"?(this.isChar=Ge,this.getCode=this.getCode10):(this.isChar=Qe,this.getCode=this.getCode11)}sBegin(){this.chunk.charCodeAt(0)===65279&&(this.i++,this.column++),this.state=ss}sBeginWhitespace(){let t=this.i,s=this.skipSpaces();switch(this.prevI!==t&&(this.xmlDeclPossible=!1),s){case H:if(this.state=At,this.text.length!==0)throw new Error("no-empty text at start");break;case m:break;default:this.unget(),this.state=A,this.xmlDeclPossible=!1}}sDoctype(){var t;let s=this.captureTo(Ds);switch(s){case C:{(t=this.doctypeHandler)===null||t===void 0||t.call(this,this.text),this.text="",this.state=A,this.doctype=!0;break}case m:break;default:this.text+=String.fromCodePoint(s),s===Fe?this.state=z:ft(s)&&(this.state=is,this.q=s)}}sDoctypeQuote(){let t=this.q;this.captureToChar(t)&&(this.text+=String.fromCodePoint(t),this.q=null,this.state=wt)}sDTD(){let t=this.captureTo(Ns);t!==m&&(this.text+=String.fromCodePoint(t),t===K?this.state=wt:t===H?this.state=as:ft(t)&&(this.state=ns,this.q=t))}sDTDQuoted(){let t=this.q;this.captureToChar(t)&&(this.text+=String.fromCodePoint(t),this.state=z,this.q=null)}sDTDOpenWaka(){let t=this.getCodeNorm();switch(this.text+=String.fromCodePoint(t),t){case de:this.state=rs,this.openWakaBang="";break;case E:this.state=cs;break;default:this.state=z}}sDTDOpenWakaBang(){let t=String.fromCodePoint(this.getCodeNorm()),s=this.openWakaBang+=t;this.text+=t,s!=="-"&&(this.state=s==="--"?bt:z,this.openWakaBang="")}sDTDComment(){this.captureToChar(ut)&&(this.text+="-",this.state=os)}sDTDCommentEnding(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),this.state=t===ut?ls:bt}sDTDCommentEnded(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),t===C?this.state=z:(this.fail("malformed comment."),this.state=bt)}sDTDPI(){this.captureToChar(E)&&(this.text+="?",this.state=hs)}sDTDPIEnding(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),t===C&&(this.state=z)}sText(){this.tags.length!==0?this.handleTextInRoot():this.handleTextOutsideRoot()}sEntity(){let{i:t}=this,{chunk:s}=this;t:for(;;)switch(this.getCode()){case M:this.entity+=`${s.slice(t,this.prevI)}
+`,t=this.i;break;case vs:{let{entityReturnState:i}=this,n=this.entity+s.slice(t,this.prevI);this.state=i;let r;n===""?(this.fail("empty entity name."),r="&;"):(r=this.parseEntity(n),this.entity=""),(i!==A||this.textHandler!==void 0)&&(this.text+=r);break t}case m:this.entity+=s.slice(t);break t;default:}}sOpenWaka(){let t=this.getCode();if(et(t))this.state=_s,this.unget(),this.xmlDeclPossible=!1;else switch(t){case dt:this.state=bs,this.xmlDeclPossible=!1;break;case de:this.state=us,this.openWakaBang="",this.xmlDeclPossible=!1;break;case E:this.state=xs;break;default:this.fail("disallowed character in tag name"),this.state=A,this.xmlDeclPossible=!1}}sOpenWakaBang(){switch(this.openWakaBang+=String.fromCodePoint(this.getCodeNorm()),this.openWakaBang){case"[CDATA[":!this.sawRoot&&!this.reportedTextBeforeRoot&&(this.fail("text data outside of root node."),this.reportedTextBeforeRoot=!0),this.closedRoot&&!this.reportedTextAfterRoot&&(this.fail("text data outside of root node."),this.reportedTextAfterRoot=!0),this.state=Dt,this.openWakaBang="";break;case"--":this.state=vt,this.openWakaBang="";break;case"DOCTYPE":this.state=wt,(this.doctype||this.sawRoot)&&this.fail("inappropriately located doctype declaration."),this.openWakaBang="";break;default:this.openWakaBang.length>=7&&this.fail("incorrect syntax.")}}sComment(){this.captureToChar(ut)&&(this.state=ds)}sCommentEnding(){var t;let s=this.getCodeNorm();s===ut?(this.state=fs,(t=this.commentHandler)===null||t===void 0||t.call(this,this.text),this.text=""):(this.text+=`-${String.fromCodePoint(s)}`,this.state=vt)}sCommentEnded(){let t=this.getCodeNorm();t!==C?(this.fail("malformed comment."),this.text+=`--${String.fromCodePoint(t)}`,this.state=vt):this.state=A}sCData(){this.captureToChar(K)&&(this.state=ps)}sCDataEnding(){let t=this.getCodeNorm();t===K?this.state=ms:(this.text+=`]${String.fromCodePoint(t)}`,this.state=Dt)}sCDataEnding2(){var t;let s=this.getCodeNorm();switch(s){case C:{(t=this.cdataHandler)===null||t===void 0||t.call(this,this.text),this.text="",this.state=A;break}case K:this.text+="]";break;default:this.text+=`]]${String.fromCodePoint(s)}`,this.state=Dt}}sPIFirstChar(){let t=this.getCodeNorm();this.nameStartCheck(t)?(this.piTarget+=String.fromCodePoint(t),this.state=ae):t===E||D(t)?(this.fail("processing instruction without a target."),this.state=t===E?ht:Nt):(this.fail("disallowed character in processing instruction name."),this.piTarget+=String.fromCodePoint(t),this.state=ae)}sPIRest(){let{chunk:t,i:s}=this;for(;;){let i=this.getCodeNorm();if(i===m){this.piTarget+=t.slice(s);return}if(!this.nameCheck(i)){this.piTarget+=t.slice(s,this.prevI);let n=i===E;n||D(i)?this.piTarget==="xml"?(this.xmlDeclPossible||this.fail("an XML declaration must be at the start of the document."),this.state=n?U:re):this.state=n?ht:Nt:(this.fail("disallowed character in processing instruction name."),this.piTarget+=String.fromCodePoint(i));break}}}sPIBody(){if(this.text.length===0){let t=this.getCodeNorm();t===E?this.state=ht:D(t)||(this.text=String.fromCodePoint(t))}else this.captureToChar(E)&&(this.state=ht)}sPIEnding(){var t;let s=this.getCodeNorm();if(s===C){let{piTarget:i}=this;i.toLowerCase()==="xml"&&this.fail("the XML declaration must appear at the start of the document."),(t=this.piHandler)===null||t===void 0||t.call(this,{target:i,body:this.text}),this.piTarget=this.text="",this.state=A}else s===E?this.text+="?":(this.text+=`?${String.fromCodePoint(s)}`,this.state=Nt);this.xmlDeclPossible=!1}sXMLDeclNameStart(){let t=this.skipSpaces();if(t===E){this.state=U;return}t!==m&&(this.state=gs,this.name=String.fromCodePoint(t))}sXMLDeclName(){let t=this.captureTo(Ss);if(t===E){this.state=U,this.name+=this.text,this.text="",this.fail("XML declaration is incomplete.");return}if(D(t)||t===G){if(this.name+=this.text,this.text="",!this.xmlDeclExpects.includes(this.name))switch(this.name.length){case 0:this.fail("did not expect any more name/value pairs.");break;case 1:this.fail(`expected the name ${this.xmlDeclExpects[0]}.`);break;default:this.fail(`expected one of ${this.xmlDeclExpects.join(", ")}`)}this.state=t===G?oe:Cs}}sXMLDeclEq(){let t=this.getCodeNorm();if(t===E){this.state=U,this.fail("XML declaration is incomplete.");return}D(t)||(t!==G&&this.fail("value required."),this.state=oe)}sXMLDeclValueStart(){let t=this.getCodeNorm();if(t===E){this.state=U,this.fail("XML declaration is incomplete.");return}D(t)||(ft(t)?this.q=t:(this.fail("value must be quoted."),this.q=ue),this.state=Es)}sXMLDeclValue(){let t=this.captureTo([this.q,E]);if(t===E){this.state=U,this.text="",this.fail("XML declaration is incomplete.");return}if(t===m)return;let s=this.text;switch(this.text="",this.name){case"version":{this.xmlDeclExpects=["encoding","standalone"];let i=s;this.xmlDecl.version=i,/^1\.[0-9]+$/.test(i)?this.opt.forceXMLVersion||this.setXMLVersion(i):this.fail("version number must match /^1\\.[0-9]+$/.");break}case"encoding":/^[A-Za-z][A-Za-z0-9._-]*$/.test(s)||this.fail("encoding value must match /^[A-Za-z0-9][A-Za-z0-9._-]*$/."),this.xmlDeclExpects=["standalone"],this.xmlDecl.encoding=s;break;case"standalone":s!=="yes"&&s!=="no"&&this.fail('standalone value must match "yes" or "no".'),this.xmlDeclExpects=[],this.xmlDecl.standalone=s;break;default:}this.name="",this.state=Fs}sXMLDeclSeparator(){let t=this.getCodeNorm();if(t===E){this.state=U;return}D(t)||(this.fail("whitespace required."),this.unget()),this.state=re}sXMLDeclEnding(){var t;this.getCodeNorm()===C?(this.piTarget!=="xml"?this.fail("processing instructions are not allowed before root."):this.name!=="version"&&this.xmlDeclExpects.includes("version")&&this.fail("XML declaration must contain a version."),(t=this.xmldeclHandler)===null||t===void 0||t.call(this,this.xmlDecl),this.name="",this.piTarget=this.text="",this.state=A):this.fail("The character ? is disallowed anywhere in XML declarations."),this.xmlDeclPossible=!1}sOpenTag(){var t;let s=this.captureNameChars();if(s===m)return;let i=this.tag={name:this.name,attributes:Object.create(null)};switch(this.name="",this.xmlnsOpt&&(this.topNS=i.ns=Object.create(null)),(t=this.openTagStartHandler)===null||t===void 0||t.call(this,i),this.sawRoot=!0,!this.fragmentOpt&&this.closedRoot&&this.fail("documents may contain only one root."),s){case C:this.openTag();break;case dt:this.state=St;break;default:D(s)||this.fail("disallowed character in tag name."),this.state=st}}sOpenTagSlash(){this.getCode()===C?this.openSelfClosingTag():(this.fail("forward-slash in opening tag not followed by >."),this.state=st)}sAttrib(){let t=this.skipSpaces();t!==m&&(et(t)?(this.unget(),this.state=kt):t===C?this.openTag():t===dt?this.state=St:this.fail("disallowed character in attribute name."))}sAttribName(){let t=this.captureNameChars();t===G?this.state=le:D(t)?this.state=Ts:t===C?(this.fail("attribute without value."),this.pushAttrib(this.name,this.name),this.name=this.text="",this.openTag()):t!==m&&this.fail("disallowed character in attribute name.")}sAttribNameSawWhite(){let t=this.skipSpaces();switch(t){case m:return;case G:this.state=le;break;default:this.fail("attribute without value."),this.text="",this.name="",t===C?this.openTag():et(t)?(this.unget(),this.state=kt):(this.fail("disallowed character in attribute name."),this.state=st)}}sAttribValue(){let t=this.getCodeNorm();ft(t)?(this.q=t,this.state=ce):D(t)||(this.fail("unquoted attribute value."),this.state=he,this.unget())}sAttribValueQuoted(){let{q:t,chunk:s}=this,{i}=this;for(;;)switch(this.getCode()){case t:this.pushAttrib(this.name,this.text+s.slice(i,this.prevI)),this.name=this.text="",this.q=null,this.state=ws;return;case it:this.text+=s.slice(i,this.prevI),this.state=ct,this.entityReturnState=ce;return;case k:case M:case Mt:this.text+=`${s.slice(i,this.prevI)} `,i=this.i;break;case H:this.text+=s.slice(i,this.prevI),this.fail("disallowed character.");return;case m:this.text+=s.slice(i);return;default:}}sAttribValueClosed(){let t=this.getCodeNorm();D(t)?this.state=st:t===C?this.openTag():t===dt?this.state=St:et(t)?(this.fail("no whitespace between attributes."),this.unget(),this.state=kt):this.fail("disallowed character in attribute name.")}sAttribValueUnquoted(){let t=this.captureTo(ks);switch(t){case it:this.state=ct,this.entityReturnState=he;break;case H:this.fail("disallowed character.");break;case m:break;default:this.text.includes("]]>")&&this.fail('the string "]]>" is disallowed in char data.'),this.pushAttrib(this.name,this.text),this.name=this.text="",t===C?this.openTag():this.state=st}}sCloseTag(){let t=this.captureNameChars();t===C?this.closeTag():D(t)?this.state=As:t!==m&&this.fail("disallowed character in closing tag.")}sCloseTagSawWhite(){switch(this.skipSpaces()){case C:this.closeTag();break;case m:break;default:this.fail("disallowed character in closing tag.")}}handleTextInRoot(){let{i:t,forbiddenState:s}=this,{chunk:i,textHandler:n}=this;t:for(;;)switch(this.getCode()){case H:{if(this.state=At,n!==void 0){let{text:r}=this,l=i.slice(t,this.prevI);r.length!==0?(n(r+l),this.text=""):l.length!==0&&n(l)}s=q;break t}case it:this.state=ct,this.entityReturnState=A,n!==void 0&&(this.text+=i.slice(t,this.prevI)),s=q;break t;case K:switch(s){case q:s=me;break;case me:s=Rt;break;case Rt:break;default:throw new Error("impossible state")}break;case C:s===Rt&&this.fail('the string "]]>" is disallowed in char data.'),s=q;break;case M:n!==void 0&&(this.text+=`${i.slice(t,this.prevI)}
+`),t=this.i,s=q;break;case m:n!==void 0&&(this.text+=i.slice(t));break t;default:s=q}this.forbiddenState=s}handleTextOutsideRoot(){let{i:t}=this,{chunk:s,textHandler:i}=this,n=!1;t:for(;;){let r=this.getCode();switch(r){case H:{if(this.state=At,i!==void 0){let{text:l}=this,a=s.slice(t,this.prevI);l.length!==0?(i(l+a),this.text=""):a.length!==0&&i(a)}break t}case it:this.state=ct,this.entityReturnState=A,i!==void 0&&(this.text+=s.slice(t,this.prevI)),n=!0;break t;case M:i!==void 0&&(this.text+=`${s.slice(t,this.prevI)}
+`),t=this.i;break;case m:i!==void 0&&(this.text+=s.slice(t));break t;default:D(r)||(n=!0)}}n&&(!this.sawRoot&&!this.reportedTextBeforeRoot&&(this.fail("text data outside of root node."),this.reportedTextBeforeRoot=!0),this.closedRoot&&!this.reportedTextAfterRoot&&(this.fail("text data outside of root node."),this.reportedTextAfterRoot=!0))}pushAttribNS(t,s){var i;let{prefix:n,local:r}=this.qname(t),l={name:t,prefix:n,local:r,value:s};if(this.attribList.push(l),(i=this.attributeHandler)===null||i===void 0||i.call(this,l),n==="xmlns"){let a=s.trim();this.currentXMLVersion==="1.0"&&a===""&&this.fail("invalid attempt to undefine prefix in XML 1.0"),this.topNS[r]=a,Lt(this,r,a)}else if(t==="xmlns"){let a=s.trim();this.topNS[""]=a,Lt(this,"",a)}}pushAttribPlain(t,s){var i;let n={name:t,value:s};this.attribList.push(n),(i=this.attributeHandler)===null||i===void 0||i.call(this,n)}end(){var t,s;this.sawRoot||this.fail("document must contain a root element.");let{tags:i}=this;for(;i.length>0;){let r=i.pop();this.fail(`unclosed tag: ${r.name}`)}this.state!==ne&&this.state!==A&&this.fail("unexpected end.");let{text:n}=this;return n.length!==0&&((t=this.textHandler)===null||t===void 0||t.call(this,n),this.text=""),this._closed=!0,(s=this.endHandler)===null||s===void 0||s.call(this),this._init(),this}resolve(t){var s,i;let n=this.topNS[t];if(n!==void 0)return n;let{tags:r}=this;for(let l=r.length-1;l>=0;l--)if(n=r[l].ns[t],n!==void 0)return n;return n=this.ns[t],n!==void 0?n:(i=(s=this.opt).resolvePrefix)===null||i===void 0?void 0:i.call(s,t)}qname(t){let s=t.indexOf(":");if(s===-1)return{prefix:"",local:t};let i=t.slice(s+1),n=t.slice(0,s);return(n===""||i===""||i.includes(":"))&&this.fail(`malformed name: ${t}.`),{prefix:n,local:i}}processAttribsNS(){var t;let{attribList:s}=this,i=this.tag;{let{prefix:l,local:a}=this.qname(i.name);i.prefix=l,i.local=a;let c=i.uri=(t=this.resolve(l))!==null&&t!==void 0?t:"";l!==""&&(l==="xmlns"&&this.fail('tags may not have "xmlns" as prefix.'),c===""&&(this.fail(`unbound namespace prefix: ${JSON.stringify(l)}.`),i.uri=l))}if(s.length===0)return;let{attributes:n}=i,r=new Set;for(let l of s){let{name:a,prefix:c,local:h}=l,g,x;c===""?(g=a==="xmlns"?Q:"",x=a):(g=this.resolve(c),g===void 0&&(this.fail(`unbound namespace prefix: ${JSON.stringify(c)}.`),g=c),x=`{${g}}${h}`),r.has(x)&&this.fail(`duplicate attribute: ${x}.`),r.add(x),l.uri=g,n[a]=l}this.attribList=[]}processAttribsPlain(){let{attribList:t}=this,s=this.tag.attributes;for(let{name:i,value:n}of t)s[i]!==void 0&&this.fail(`duplicate attribute: ${i}.`),s[i]=n;this.attribList=[]}openTag(){var t;this.processAttribs();let{tags:s}=this,i=this.tag;i.isSelfClosing=!1,(t=this.openTagHandler)===null||t===void 0||t.call(this,i),s.push(i),this.state=A,this.name=""}openSelfClosingTag(){var t,s,i;this.processAttribs();let{tags:n}=this,r=this.tag;r.isSelfClosing=!0,(t=this.openTagHandler)===null||t===void 0||t.call(this,r),(s=this.closeTagHandler)===null||s===void 0||s.call(this,r),(this.tag=(i=n[n.length-1])!==null&&i!==void 0?i:null)===null&&(this.closedRoot=!0),this.state=A,this.name=""}closeTag(){let{tags:t,name:s}=this;if(this.state=A,this.name="",s===""){this.fail("weird empty close tag."),this.text+="</>";return}let i=this.closeTagHandler,n=t.length;for(;n-- >0;){let r=this.tag=t.pop();if(this.topNS=r.ns,i?.(r),r.name===s)break;this.fail("unexpected close tag.")}n===0?this.closedRoot=!0:n<0&&(this.fail(`unmatched closing tag: ${s}.`),this.text+=`</${s}>`)}parseEntity(t){if(t[0]!=="#"){let i=this.ENTITIES[t];return i!==void 0?i:(this.fail(this.isName(t)?"undefined entity.":"disallowed character in entity name."),`&${t};`)}let s=NaN;return t[1]==="x"&&/^#x[0-9a-f]+$/i.test(t)?s=parseInt(t.slice(2),16):/^#[0-9]+$/.test(t)&&(s=parseInt(t.slice(1),10)),this.isChar(s)?String.fromCodePoint(s):(this.fail("malformed character entity."),`&${t};`)}};J.SaxesParser=yt});b();b();b();var Ls=Ie(Te(),1);var si=Object.freeze({files:256,perFile:3e7,total:1e8,cases:1e5}),B=e=>e.status==="failed"||e.status==="error";function we({sources:e,cases:t,warnings:s},i="class"){if(!["class","name"].includes(i))throw new Error("Key must be class or name.");let n=new Map,r={total:t.length,groups:0,hidden:0,masked:0,failures:0,aborted:0,unknown:0,warnings:s.length,ignored:0,retries:0,sensitive:0};t.forEach((a,c)=>{let h=i==="class"?JSON.stringify([a.classname,a.name]):a.name;n.has(h)||n.set(h,[]),n.get(h).push(c),B(a)&&r.failures++,a.status==="aborted"&&r.aborted++,a.status==="unknown"&&r.unknown++,r.retries+=a.retries});let l=[];for(let a of n.values()){if(a.length<2)continue;let c=a.slice(1).filter(w=>B(t[w])).length,h=c>0&&!B(t[a[0]]);r.ignored+=a.length-1,r.hidden+=c,h&&r.masked++;let g=new Set,x=B(t[a[0]]),T=null;for(let w of a){let N=t[w];if(!g.has(N.source)&&(g.add(N.source),B(N)!==x)){T=w;break}}T!==null&&r.sensitive++,l.push({indices:a,hidden:c,masked:h,witness:T})}return l.sort((a,c)=>Number(c.masked)-Number(a.masked)||c.hidden-a.hidden||a.indices[0]-c.indices[0]),r.groups=l.length,{version:1,key:i,sources:e,summary:r,cases:t,groups:l,warnings:s}}function Ot(e){return String(e).replace(/[&<>"'\t\n\r]/g,t=>"&#"+t.charCodeAt(0)+";")}function Pt(e){let t=new Set(e.cases.map(h=>h.name).filter(h=>h.trim())),s=new Map,i=[],n=0,r=0,l=0,a=e.cases.map((h,g)=>{let x=h.name.trim()?h.name:"(unnamed)",T=s.get(x)||0,w;do T++,w=T===1?x:x+" [cf-"+T+"]";while(t.has(w)&&(T>1||x!==h.name));s.set(x,T),t.add(w);let N=h.classname||"caseferry",P=h.status==="aborted"?"skipped":h.status==="unknown"?"error":h.status;i.push({index:g,original:{...h},normalized:{classname:N,name:w,status:P}});let jt=h.time==null?"":' time="'+Ot(h.time)+'"',ot='  <testcase classname="'+Ot(N)+'" name="'+Ot(w)+'"'+jt;if(P==="passed")return ot+"/>";let tt=P==="failed"?"failure":P;return tt==="failure"&&n++,tt==="error"&&r++,tt==="skipped"&&l++,ot+"><"+tt+">Caseferry: "+h.status+" (record "+(g+1)+")</"+tt+"></testcase>"});return{xml:['<?xml version="1.0" encoding="UTF-8"?>','<testsuite name="caseferry" tests="'+a.length+'" failures="'+n+'" errors="'+r+'" skipped="'+l+'">',...a,"</testsuite>",""].join(`
+`),mapping:i}}function W(e){let t=String(e).replace(/[\u0000-\u001F\u007F-\u009F\u2028\u2029\u202A-\u202E\u2066-\u2069]/gu," ");return"<code>"+t.slice(0,175).replace(/[^\p{L}\p{N} .:/_-]/gu,s=>"&#"+s.codePointAt(0)+";")+(t.length>175?"…":"")+"</code>"}function be({key:e,cases:t,groups:s,summary:i,warnings:n}){let r=["## Caseferry · JUnit preflight","","First occurrence wins by **"+(e==="class"?"classname + name":"name")+"** in input order.","",i.total+" records · "+i.failures+" failures/errors · **"+i.hidden+" failure records at risk** · "+i.masked+" keys with a non-failing first result.","",i.groups+" duplicate groups · "+i.sensitive+" order-sensitive keys · "+i.ignored+" later records · "+i.aborted+" aborted · "+i.unknown+" unknown · "+i.retries+" retry markers · "+i.warnings+" warnings.",""];if(s.length){r.push("| Test | First result | Later failures | Later records |","| --- | --- | ---: | ---: |");for(let{indices:a,hidden:c}of s.slice(0,50)){let h=t[a[0]];r.push("| "+W(e==="class"?h.classname+" / "+h.name:h.name)+" | "+h.status+" · "+W(h.source+":"+h.line)+" | "+c+" | "+(a.length-1)+" |")}s.length>50&&r.push("","First 50 groups shown."),r.push("")}let l=new Set(s.flatMap(a=>a.indices.slice(1).filter(c=>B(t[c]))));if(t.forEach((a,c)=>{["aborted","unknown"].includes(a.status)&&l.add(c)}),l.size){r.push("### Inspect these results","");for(let a of[...l].slice(0,50)){let c=t[a];r.push("- "+c.status+" · "+W(c.name)+" · "+W(c.source+":"+c.line))}l.size>50&&r.push("","First 50 results shown."),r.push("")}for(let a of n.slice(0,20))r.push("- "+W(a.code)+" · "+W(a.source+":"+a.line)+" · "+W(a.message));return n.length>20&&r.push("","First 20 warnings shown."),r.push("","This simulation does not replace the original test exit code. Review the input order and keep the original XML.",""),r.join(`
+`)}var u=e=>document.getElementById(e),Z=e=>String(e).replace(/[&<>"']/g,t=>"&#"+t.charCodeAt(0)+";"),ys={open:"M4 6h6l2 3h9v11H3V6h1M12 17v-6m-3 3 3-3 3 3",download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",lock:"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 5v2",help:"M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18M9.5 9a2.5 2.5 0 1 1 4 2l-1.5 1v1m0 3h.01",search:"M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6",plus:"M12 4v16M4 12h16",close:"M6 6l12 12M18 6 6 18",down:"M6 9l6 6 6-6",left:"M15 6l-6 6 6 6",right:"M9 6l6 6-6 6",arrow:"M4 12h16m-6-6 6 6-6 6",file:"M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4",reset:"M4 4v6h6M4 10a8 8 0 1 1 .8 6",flag:"M12 3 2 20h20zM12 9v4m0 3v.2",check:"M4 12l5 5 11-11"},F=(e,t=17)=>`<svg width="${t}" height="${t}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ys[e]}"/></svg>`,at=navigator.language.startsWith("zh"),o=(e,t)=>at?t:e,Is={passed:["Passed","通过"],failed:["Failed","失败"],error:["Error","错误"],skipped:["Skipped","跳过"],aborted:["Aborted","中止"],unknown:["Unknown","未知"]},Xt=e=>`<span class="badge ${e}">${o(...Is[e])}</span>`,S=e=>e.toLocaleString(at?"zh-CN":"en-US"),R=e=>Z(e.length>180?e.slice(0,180)+"…":e),Ut=e=>e.name.trim()?R(e.name):o("(unnamed)","（无名称）"),gt=(e,t,s="",i="quiet")=>`<button class="${i}" data-act="${e}" ${s}>${t}</button>`,j=(e,t,s,i=!1,n="")=>gt(e,F(t),`title="${s}" aria-label="${s}" ${i?"disabled":""} ${n}`),Os=URL.createObjectURL(new Blob(['(()=>{var jt=Object.create;var ct=Object.defineProperty;var Gt=Object.getOwnPropertyDescriptor;var Kt=Object.getOwnPropertyNames;var Jt=Object.getPrototypeOf,Yt=Object.prototype.hasOwnProperty;var B=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(s){throw t=0,s}};var Zt=(e,t,s,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of Kt(t))!Yt.call(e,n)&&n!==s&&ct(e,n,{get:()=>t[n],enumerable:!(i=Gt(t,n))||i.enumerable});return e};var te=(e,t,s)=>(s=e!=null?jt(Jt(e)):{},Zt(t||!e||!e.__esModule?ct(s,"default",{value:e,enumerable:!0}):s,e));var dt=B(f=>{"use strict";Object.defineProperty(f,"__esModule",{value:!0});f.CHAR=`	\n\\r -퟿-�𐀀-􏿿`;f.S=` 	\\r\n`;f.NAME_START_CHAR=":A-Z_a-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-῿‌‍⁰-↏Ⰰ-⿯、-퟿豈-﷏ﷰ-�𐀀-󯿿";f.NAME_CHAR="-"+f.NAME_START_CHAR+".0-9·̀-ͯ‿-⁀";f.CHAR_RE=new RegExp("^["+f.CHAR+"]$","u");f.S_RE=new RegExp("^["+f.S+"]+$","u");f.NAME_START_CHAR_RE=new RegExp("^["+f.NAME_START_CHAR+"]$","u");f.NAME_CHAR_RE=new RegExp("^["+f.NAME_CHAR+"]$","u");f.NAME_RE=new RegExp("^["+f.NAME_START_CHAR+"]["+f.NAME_CHAR+"]*$","u");f.NMTOKEN_RE=new RegExp("^["+f.NAME_CHAR+"]+$","u");var z=9,Q=10,j=13,G=32;f.S_LIST=[G,Q,j,z];function ee(e){return e>=G&&e<=55295||e===Q||e===j||e===z||e>=57344&&e<=65533||e>=65536&&e<=1114111}f.isChar=ee;function se(e){return e===G||e===Q||e===j||e===z}f.isS=se;function ut(e){return e>=65&&e<=90||e>=97&&e<=122||e===58||e===95||e===8204||e===8205||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}f.isNameStartChar=ut;function ie(e){return ut(e)||e>=48&&e<=57||e===45||e===46||e===183||e>=768&&e<=879||e>=8255&&e<=8256}f.isNameChar=ie});var Ct=B(u=>{"use strict";Object.defineProperty(u,"__esModule",{value:!0});u.CHAR="-퟿-�𐀀-􏿿";u.RESTRICTED_CHAR="-\\b\\v\\f---";u.S=` 	\\r\n`;u.NAME_START_CHAR=":A-Z_a-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-῿‌‍⁰-↏Ⰰ-⿯、-퟿豈-﷏ﷰ-�𐀀-󯿿";u.NAME_CHAR="-"+u.NAME_START_CHAR+".0-9·̀-ͯ‿-⁀";u.CHAR_RE=new RegExp("^["+u.CHAR+"]$","u");u.RESTRICTED_CHAR_RE=new RegExp("^["+u.RESTRICTED_CHAR+"]$","u");u.S_RE=new RegExp("^["+u.S+"]+$","u");u.NAME_START_CHAR_RE=new RegExp("^["+u.NAME_START_CHAR+"]$","u");u.NAME_CHAR_RE=new RegExp("^["+u.NAME_CHAR+"]$","u");u.NAME_RE=new RegExp("^["+u.NAME_START_CHAR+"]["+u.NAME_CHAR+"]*$","u");u.NMTOKEN_RE=new RegExp("^["+u.NAME_CHAR+"]+$","u");var ft=9,pt=10,mt=13,xt=32;u.S_LIST=[xt,pt,mt,ft];function ne(e){return e>=1&&e<=55295||e>=57344&&e<=65533||e>=65536&&e<=1114111}u.isChar=ne;function ae(e){return e>=1&&e<=8||e===11||e===12||e>=14&&e<=31||e>=127&&e<=132||e>=134&&e<=159}u.isRestrictedChar=ae;function re(e){return e===9||e===10||e===13||e>31&&e<127||e===133||e>159&&e<=55295||e>=57344&&e<=65533||e>=65536&&e<=1114111}u.isCharAndNotRestricted=re;function oe(e){return e===xt||e===pt||e===mt||e===ft}u.isS=oe;function gt(e){return e>=65&&e<=90||e>=97&&e<=122||e===58||e===95||e===8204||e===8205||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}u.isNameStartChar=gt;function he(e){return gt(e)||e>=48&&e<=57||e===45||e===46||e===183||e>=768&&e<=879||e>=8255&&e<=8256}u.isNameChar=he});var Ft=B(F=>{"use strict";Object.defineProperty(F,"__esModule",{value:!0});F.NC_NAME_START_CHAR="A-Z_a-zÀ-ÖØ-öø-˿Ͱ-ͽͿ-῿‌-‍⁰-↏Ⰰ-⿯、-퟿豈-﷏ﷰ-�𐀀-󯿿";F.NC_NAME_CHAR="-"+F.NC_NAME_START_CHAR+".0-9·̀-ͯ‿-⁀";F.NC_NAME_START_CHAR_RE=new RegExp("^["+F.NC_NAME_START_CHAR+"]$","u");F.NC_NAME_CHAR_RE=new RegExp("^["+F.NC_NAME_CHAR+"]$","u");F.NC_NAME_RE=new RegExp("^["+F.NC_NAME_START_CHAR+"]["+F.NC_NAME_CHAR+"]*$","u");function Et(e){return e>=65&&e<=90||e===95||e>=97&&e<=122||e>=192&&e<=214||e>=216&&e<=246||e>=248&&e<=767||e>=880&&e<=893||e>=895&&e<=8191||e>=8204&&e<=8205||e>=8304&&e<=8591||e>=11264&&e<=12271||e>=12289&&e<=55295||e>=63744&&e<=64975||e>=65008&&e<=65533||e>=65536&&e<=983039}F.isNCNameStartChar=Et;function le(e){return Et(e)||e===45||e===46||e>=48&&e<=57||e===183||e>=768&&e<=879||e>=8255&&e<=8256}F.isNCNameChar=le});var $t=B(L=>{"use strict";Object.defineProperty(L,"__esModule",{value:!0});L.SaxesParser=L.EVENTS=void 0;var I=dt(),ce=Ct(),lt=Ft(),_=I.isS,ue=I.isChar,P=I.isNameStartChar,_t=I.isNameChar,Pt=I.S_LIST,de=I.NAME_RE,fe=ce.isChar,pe=lt.isNCNameStartChar,me=lt.isNCNameChar,xe=lt.NC_NAME_RE,V="http://www.w3.org/XML/1998/namespace",M="http://www.w3.org/2000/xmlns/",ge={__proto__:null,xml:V,xmlns:M},Ce={__proto__:null,amp:"&",gt:">",lt:"<",quot:\'"\',apos:"\'"},p=-1,A=-2,Dt=0,Ee=1,K=2,Fe=3,R=4,_e=5,De=6,Ae=7,J=8,Te=9,Ne=10,Se=11,we=12,E=13,$=14,Y=15,be=16,Z=17,Re=18,ke=19,tt=20,ve=21,Me=22,Le=23,At=24,et=25,X=26,Tt=27,Ie=28,Pe=29,Nt=30,ye=31,Oe=32,w=33,He=34,st=35,y=36,it=37,Be=38,St=39,wt=40,$e=41,bt=42,Xe=43,Ue=44,nt=9,D=10,at=13,Rt=32,kt=33,yt=34,O=38,Ot=39,U=45,W=47,We=59,N=60,k=61,x=62,g=63,Ht=91,v=93,vt=133,Mt=8232,q=e=>e===yt||e===Ot,Bt=[yt,Ot],qe=[...Bt,Ht,x],Ve=[...Bt,N,v],ze=[k,g,...Pt],Qe=[...Pt,x,O,N];function ot(e,t,s){switch(t){case"xml":s!==V&&e.fail(`xml prefix must be bound to ${V}.`);break;case"xmlns":s!==M&&e.fail(`xmlns prefix must be bound to ${M}.`);break;default:}switch(s){case M:e.fail(t===""?`the default namespace may not be set to ${s}.`:`may not assign a prefix (even "xmlns") to the URI ${M}.`);break;case V:switch(t){case"xml":break;case"":e.fail(`the default namespace may not be set to ${s}.`);break;default:e.fail("may not assign the xml namespace to another prefix.")}break;default:}}function je(e,t){for(let s of Object.keys(t))ot(e,s,t[s])}var Ge=e=>xe.test(e),Ke=e=>de.test(e),b=0,Lt=1,rt=2;L.EVENTS=["xmldecl","text","processinginstruction","doctype","comment","opentagstart","attribute","opentag","closetag","cdata","error","end","ready"];var It={xmldecl:"xmldeclHandler",text:"textHandler",processinginstruction:"piHandler",doctype:"doctypeHandler",comment:"commentHandler",opentagstart:"openTagStartHandler",attribute:"attributeHandler",opentag:"openTagHandler",closetag:"closeTagHandler",cdata:"cdataHandler",error:"errorHandler",end:"endHandler",ready:"readyHandler"},ht=class{constructor(t){this.opt=t??{},this.fragmentOpt=!!this.opt.fragment;let s=this.xmlnsOpt=!!this.opt.xmlns;if(this.trackPosition=this.opt.position!==!1,this.fileName=this.opt.fileName,s){this.nameStartCheck=pe,this.nameCheck=me,this.isName=Ge,this.processAttribs=this.processAttribsNS,this.pushAttrib=this.pushAttribNS,this.ns=Object.assign({__proto__:null},ge);let i=this.opt.additionalNamespaces;i!=null&&(je(this,i),Object.assign(this.ns,i))}else this.nameStartCheck=P,this.nameCheck=_t,this.isName=Ke,this.processAttribs=this.processAttribsPlain,this.pushAttrib=this.pushAttribPlain;this.stateTable=[this.sBegin,this.sBeginWhitespace,this.sDoctype,this.sDoctypeQuote,this.sDTD,this.sDTDQuoted,this.sDTDOpenWaka,this.sDTDOpenWakaBang,this.sDTDComment,this.sDTDCommentEnding,this.sDTDCommentEnded,this.sDTDPI,this.sDTDPIEnding,this.sText,this.sEntity,this.sOpenWaka,this.sOpenWakaBang,this.sComment,this.sCommentEnding,this.sCommentEnded,this.sCData,this.sCDataEnding,this.sCDataEnding2,this.sPIFirstChar,this.sPIRest,this.sPIBody,this.sPIEnding,this.sXMLDeclNameStart,this.sXMLDeclName,this.sXMLDeclEq,this.sXMLDeclValueStart,this.sXMLDeclValue,this.sXMLDeclSeparator,this.sXMLDeclEnding,this.sOpenTag,this.sOpenTagSlash,this.sAttrib,this.sAttribName,this.sAttribNameSawWhite,this.sAttribValue,this.sAttribValueQuoted,this.sAttribValueClosed,this.sAttribValueUnquoted,this.sCloseTag,this.sCloseTagSawWhite],this._init()}get closed(){return this._closed}_init(){var t;this.openWakaBang="",this.text="",this.name="",this.piTarget="",this.entity="",this.q=null,this.tags=[],this.tag=null,this.topNS=null,this.chunk="",this.chunkPosition=0,this.i=0,this.prevI=0,this.carriedFromPrevious=void 0,this.forbiddenState=b,this.attribList=[];let{fragmentOpt:s}=this;this.state=s?E:Dt,this.reportedTextBeforeRoot=this.reportedTextAfterRoot=this.closedRoot=this.sawRoot=s,this.xmlDeclPossible=!s,this.xmlDeclExpects=["version"],this.entityReturnState=void 0;let{defaultXMLVersion:i}=this.opt;if(i===void 0){if(this.opt.forceXMLVersion===!0)throw new Error("forceXMLVersion set but defaultXMLVersion is not set");i="1.0"}this.setXMLVersion(i),this.positionAtNewLine=0,this.doctype=!1,this._closed=!1,this.xmlDecl={version:void 0,encoding:void 0,standalone:void 0},this.line=1,this.column=0,this.ENTITIES=Object.create(Ce),(t=this.readyHandler)===null||t===void 0||t.call(this)}get position(){return this.chunkPosition+this.i}get columnIndex(){return this.position-this.positionAtNewLine}on(t,s){this[It[t]]=s}off(t){this[It[t]]=void 0}makeError(t){var s;let i=(s=this.fileName)!==null&&s!==void 0?s:"";return this.trackPosition&&(i.length>0&&(i+=":"),i+=`${this.line}:${this.column}`),i.length>0&&(i+=": "),new Error(i+t)}fail(t){let s=this.makeError(t),i=this.errorHandler;if(i===void 0)throw s;return i(s),this}write(t){if(this.closed)return this.fail("cannot write after close; assign an onready handler.");let s=!1;t===null?(s=!0,t=""):typeof t=="object"&&(t=t.toString()),this.carriedFromPrevious!==void 0&&(t=`${this.carriedFromPrevious}${t}`,this.carriedFromPrevious=void 0);let i=t.length,n=t.charCodeAt(i-1);!s&&(n===at||n>=55296&&n<=56319)&&(this.carriedFromPrevious=t[i-1],i--,t=t.slice(0,i));let{stateTable:a}=this;for(this.chunk=t,this.i=0;this.i<i;)a[this.state].call(this);return this.chunkPosition+=i,s?this.end():this}close(){return this.write(null)}getCode10(){let{chunk:t,i:s}=this;if(this.prevI=s,this.i=s+1,s>=t.length)return p;let i=t.charCodeAt(s);if(this.column++,i<55296){if(i>=Rt||i===nt)return i;switch(i){case D:return this.line++,this.column=0,this.positionAtNewLine=this.position,D;case at:return t.charCodeAt(s+1)===D&&(this.i=s+2),this.line++,this.column=0,this.positionAtNewLine=this.position,A;default:return this.fail("disallowed character."),i}}if(i>56319)return i>=57344&&i<=65533||this.fail("disallowed character."),i;let n=65536+(i-55296)*1024+(t.charCodeAt(s+1)-56320);return this.i=s+2,n>1114111&&this.fail("disallowed character."),n}getCode11(){let{chunk:t,i:s}=this;if(this.prevI=s,this.i=s+1,s>=t.length)return p;let i=t.charCodeAt(s);if(this.column++,i<55296){if(i>31&&i<127||i>159&&i!==Mt||i===nt)return i;switch(i){case D:return this.line++,this.column=0,this.positionAtNewLine=this.position,D;case at:{let a=t.charCodeAt(s+1);(a===D||a===vt)&&(this.i=s+2)}case vt:case Mt:return this.line++,this.column=0,this.positionAtNewLine=this.position,A;default:return this.fail("disallowed character."),i}}if(i>56319)return i>=57344&&i<=65533||this.fail("disallowed character."),i;let n=65536+(i-55296)*1024+(t.charCodeAt(s+1)-56320);return this.i=s+2,n>1114111&&this.fail("disallowed character."),n}getCodeNorm(){let t=this.getCode();return t===A?D:t}unget(){this.i=this.prevI,this.column--}captureTo(t){let{i:s}=this,{chunk:i}=this;for(;;){let n=this.getCode(),a=n===A,r=a?D:n;if(r===p||t.includes(r))return this.text+=i.slice(s,this.prevI),r;a&&(this.text+=`${i.slice(s,this.prevI)}\n`,s=this.i)}}captureToChar(t){let{i:s}=this,{chunk:i}=this;for(;;){let n=this.getCode();switch(n){case A:this.text+=`${i.slice(s,this.prevI)}\n`,s=this.i,n=D;break;case p:return this.text+=i.slice(s),!1;default:}if(n===t)return this.text+=i.slice(s,this.prevI),!0}}captureNameChars(){let{chunk:t,i:s}=this;for(;;){let i=this.getCode();if(i===p)return this.name+=t.slice(s),p;if(!_t(i))return this.name+=t.slice(s,this.prevI),i===A?D:i}}skipSpaces(){for(;;){let t=this.getCodeNorm();if(t===p||!_(t))return t}}setXMLVersion(t){this.currentXMLVersion=t,t==="1.0"?(this.isChar=ue,this.getCode=this.getCode10):(this.isChar=fe,this.getCode=this.getCode11)}sBegin(){this.chunk.charCodeAt(0)===65279&&(this.i++,this.column++),this.state=Ee}sBeginWhitespace(){let t=this.i,s=this.skipSpaces();switch(this.prevI!==t&&(this.xmlDeclPossible=!1),s){case N:if(this.state=Y,this.text.length!==0)throw new Error("no-empty text at start");break;case p:break;default:this.unget(),this.state=E,this.xmlDeclPossible=!1}}sDoctype(){var t;let s=this.captureTo(qe);switch(s){case x:{(t=this.doctypeHandler)===null||t===void 0||t.call(this,this.text),this.text="",this.state=E,this.doctype=!0;break}case p:break;default:this.text+=String.fromCodePoint(s),s===Ht?this.state=R:q(s)&&(this.state=Fe,this.q=s)}}sDoctypeQuote(){let t=this.q;this.captureToChar(t)&&(this.text+=String.fromCodePoint(t),this.q=null,this.state=K)}sDTD(){let t=this.captureTo(Ve);t!==p&&(this.text+=String.fromCodePoint(t),t===v?this.state=K:t===N?this.state=De:q(t)&&(this.state=_e,this.q=t))}sDTDQuoted(){let t=this.q;this.captureToChar(t)&&(this.text+=String.fromCodePoint(t),this.state=R,this.q=null)}sDTDOpenWaka(){let t=this.getCodeNorm();switch(this.text+=String.fromCodePoint(t),t){case kt:this.state=Ae,this.openWakaBang="";break;case g:this.state=Se;break;default:this.state=R}}sDTDOpenWakaBang(){let t=String.fromCodePoint(this.getCodeNorm()),s=this.openWakaBang+=t;this.text+=t,s!=="-"&&(this.state=s==="--"?J:R,this.openWakaBang="")}sDTDComment(){this.captureToChar(U)&&(this.text+="-",this.state=Te)}sDTDCommentEnding(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),this.state=t===U?Ne:J}sDTDCommentEnded(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),t===x?this.state=R:(this.fail("malformed comment."),this.state=J)}sDTDPI(){this.captureToChar(g)&&(this.text+="?",this.state=we)}sDTDPIEnding(){let t=this.getCodeNorm();this.text+=String.fromCodePoint(t),t===x&&(this.state=R)}sText(){this.tags.length!==0?this.handleTextInRoot():this.handleTextOutsideRoot()}sEntity(){let{i:t}=this,{chunk:s}=this;t:for(;;)switch(this.getCode()){case A:this.entity+=`${s.slice(t,this.prevI)}\n`,t=this.i;break;case We:{let{entityReturnState:i}=this,n=this.entity+s.slice(t,this.prevI);this.state=i;let a;n===""?(this.fail("empty entity name."),a="&;"):(a=this.parseEntity(n),this.entity=""),(i!==E||this.textHandler!==void 0)&&(this.text+=a);break t}case p:this.entity+=s.slice(t);break t;default:}}sOpenWaka(){let t=this.getCode();if(P(t))this.state=He,this.unget(),this.xmlDeclPossible=!1;else switch(t){case W:this.state=Xe,this.xmlDeclPossible=!1;break;case kt:this.state=be,this.openWakaBang="",this.xmlDeclPossible=!1;break;case g:this.state=Le;break;default:this.fail("disallowed character in tag name"),this.state=E,this.xmlDeclPossible=!1}}sOpenWakaBang(){switch(this.openWakaBang+=String.fromCodePoint(this.getCodeNorm()),this.openWakaBang){case"[CDATA[":!this.sawRoot&&!this.reportedTextBeforeRoot&&(this.fail("text data outside of root node."),this.reportedTextBeforeRoot=!0),this.closedRoot&&!this.reportedTextAfterRoot&&(this.fail("text data outside of root node."),this.reportedTextAfterRoot=!0),this.state=tt,this.openWakaBang="";break;case"--":this.state=Z,this.openWakaBang="";break;case"DOCTYPE":this.state=K,(this.doctype||this.sawRoot)&&this.fail("inappropriately located doctype declaration."),this.openWakaBang="";break;default:this.openWakaBang.length>=7&&this.fail("incorrect syntax.")}}sComment(){this.captureToChar(U)&&(this.state=Re)}sCommentEnding(){var t;let s=this.getCodeNorm();s===U?(this.state=ke,(t=this.commentHandler)===null||t===void 0||t.call(this,this.text),this.text=""):(this.text+=`-${String.fromCodePoint(s)}`,this.state=Z)}sCommentEnded(){let t=this.getCodeNorm();t!==x?(this.fail("malformed comment."),this.text+=`--${String.fromCodePoint(t)}`,this.state=Z):this.state=E}sCData(){this.captureToChar(v)&&(this.state=ve)}sCDataEnding(){let t=this.getCodeNorm();t===v?this.state=Me:(this.text+=`]${String.fromCodePoint(t)}`,this.state=tt)}sCDataEnding2(){var t;let s=this.getCodeNorm();switch(s){case x:{(t=this.cdataHandler)===null||t===void 0||t.call(this,this.text),this.text="",this.state=E;break}case v:this.text+="]";break;default:this.text+=`]]${String.fromCodePoint(s)}`,this.state=tt}}sPIFirstChar(){let t=this.getCodeNorm();this.nameStartCheck(t)?(this.piTarget+=String.fromCodePoint(t),this.state=At):t===g||_(t)?(this.fail("processing instruction without a target."),this.state=t===g?X:et):(this.fail("disallowed character in processing instruction name."),this.piTarget+=String.fromCodePoint(t),this.state=At)}sPIRest(){let{chunk:t,i:s}=this;for(;;){let i=this.getCodeNorm();if(i===p){this.piTarget+=t.slice(s);return}if(!this.nameCheck(i)){this.piTarget+=t.slice(s,this.prevI);let n=i===g;n||_(i)?this.piTarget==="xml"?(this.xmlDeclPossible||this.fail("an XML declaration must be at the start of the document."),this.state=n?w:Tt):this.state=n?X:et:(this.fail("disallowed character in processing instruction name."),this.piTarget+=String.fromCodePoint(i));break}}}sPIBody(){if(this.text.length===0){let t=this.getCodeNorm();t===g?this.state=X:_(t)||(this.text=String.fromCodePoint(t))}else this.captureToChar(g)&&(this.state=X)}sPIEnding(){var t;let s=this.getCodeNorm();if(s===x){let{piTarget:i}=this;i.toLowerCase()==="xml"&&this.fail("the XML declaration must appear at the start of the document."),(t=this.piHandler)===null||t===void 0||t.call(this,{target:i,body:this.text}),this.piTarget=this.text="",this.state=E}else s===g?this.text+="?":(this.text+=`?${String.fromCodePoint(s)}`,this.state=et);this.xmlDeclPossible=!1}sXMLDeclNameStart(){let t=this.skipSpaces();if(t===g){this.state=w;return}t!==p&&(this.state=Ie,this.name=String.fromCodePoint(t))}sXMLDeclName(){let t=this.captureTo(ze);if(t===g){this.state=w,this.name+=this.text,this.text="",this.fail("XML declaration is incomplete.");return}if(_(t)||t===k){if(this.name+=this.text,this.text="",!this.xmlDeclExpects.includes(this.name))switch(this.name.length){case 0:this.fail("did not expect any more name/value pairs.");break;case 1:this.fail(`expected the name ${this.xmlDeclExpects[0]}.`);break;default:this.fail(`expected one of ${this.xmlDeclExpects.join(", ")}`)}this.state=t===k?Nt:Pe}}sXMLDeclEq(){let t=this.getCodeNorm();if(t===g){this.state=w,this.fail("XML declaration is incomplete.");return}_(t)||(t!==k&&this.fail("value required."),this.state=Nt)}sXMLDeclValueStart(){let t=this.getCodeNorm();if(t===g){this.state=w,this.fail("XML declaration is incomplete.");return}_(t)||(q(t)?this.q=t:(this.fail("value must be quoted."),this.q=Rt),this.state=ye)}sXMLDeclValue(){let t=this.captureTo([this.q,g]);if(t===g){this.state=w,this.text="",this.fail("XML declaration is incomplete.");return}if(t===p)return;let s=this.text;switch(this.text="",this.name){case"version":{this.xmlDeclExpects=["encoding","standalone"];let i=s;this.xmlDecl.version=i,/^1\\.[0-9]+$/.test(i)?this.opt.forceXMLVersion||this.setXMLVersion(i):this.fail("version number must match /^1\\\\.[0-9]+$/.");break}case"encoding":/^[A-Za-z][A-Za-z0-9._-]*$/.test(s)||this.fail("encoding value must match /^[A-Za-z0-9][A-Za-z0-9._-]*$/."),this.xmlDeclExpects=["standalone"],this.xmlDecl.encoding=s;break;case"standalone":s!=="yes"&&s!=="no"&&this.fail(\'standalone value must match "yes" or "no".\'),this.xmlDeclExpects=[],this.xmlDecl.standalone=s;break;default:}this.name="",this.state=Oe}sXMLDeclSeparator(){let t=this.getCodeNorm();if(t===g){this.state=w;return}_(t)||(this.fail("whitespace required."),this.unget()),this.state=Tt}sXMLDeclEnding(){var t;this.getCodeNorm()===x?(this.piTarget!=="xml"?this.fail("processing instructions are not allowed before root."):this.name!=="version"&&this.xmlDeclExpects.includes("version")&&this.fail("XML declaration must contain a version."),(t=this.xmldeclHandler)===null||t===void 0||t.call(this,this.xmlDecl),this.name="",this.piTarget=this.text="",this.state=E):this.fail("The character ? is disallowed anywhere in XML declarations."),this.xmlDeclPossible=!1}sOpenTag(){var t;let s=this.captureNameChars();if(s===p)return;let i=this.tag={name:this.name,attributes:Object.create(null)};switch(this.name="",this.xmlnsOpt&&(this.topNS=i.ns=Object.create(null)),(t=this.openTagStartHandler)===null||t===void 0||t.call(this,i),this.sawRoot=!0,!this.fragmentOpt&&this.closedRoot&&this.fail("documents may contain only one root."),s){case x:this.openTag();break;case W:this.state=st;break;default:_(s)||this.fail("disallowed character in tag name."),this.state=y}}sOpenTagSlash(){this.getCode()===x?this.openSelfClosingTag():(this.fail("forward-slash in opening tag not followed by >."),this.state=y)}sAttrib(){let t=this.skipSpaces();t!==p&&(P(t)?(this.unget(),this.state=it):t===x?this.openTag():t===W?this.state=st:this.fail("disallowed character in attribute name."))}sAttribName(){let t=this.captureNameChars();t===k?this.state=St:_(t)?this.state=Be:t===x?(this.fail("attribute without value."),this.pushAttrib(this.name,this.name),this.name=this.text="",this.openTag()):t!==p&&this.fail("disallowed character in attribute name.")}sAttribNameSawWhite(){let t=this.skipSpaces();switch(t){case p:return;case k:this.state=St;break;default:this.fail("attribute without value."),this.text="",this.name="",t===x?this.openTag():P(t)?(this.unget(),this.state=it):(this.fail("disallowed character in attribute name."),this.state=y)}}sAttribValue(){let t=this.getCodeNorm();q(t)?(this.q=t,this.state=wt):_(t)||(this.fail("unquoted attribute value."),this.state=bt,this.unget())}sAttribValueQuoted(){let{q:t,chunk:s}=this,{i}=this;for(;;)switch(this.getCode()){case t:this.pushAttrib(this.name,this.text+s.slice(i,this.prevI)),this.name=this.text="",this.q=null,this.state=$e;return;case O:this.text+=s.slice(i,this.prevI),this.state=$,this.entityReturnState=wt;return;case D:case A:case nt:this.text+=`${s.slice(i,this.prevI)} `,i=this.i;break;case N:this.text+=s.slice(i,this.prevI),this.fail("disallowed character.");return;case p:this.text+=s.slice(i);return;default:}}sAttribValueClosed(){let t=this.getCodeNorm();_(t)?this.state=y:t===x?this.openTag():t===W?this.state=st:P(t)?(this.fail("no whitespace between attributes."),this.unget(),this.state=it):this.fail("disallowed character in attribute name.")}sAttribValueUnquoted(){let t=this.captureTo(Qe);switch(t){case O:this.state=$,this.entityReturnState=bt;break;case N:this.fail("disallowed character.");break;case p:break;default:this.text.includes("]]>")&&this.fail(\'the string "]]>" is disallowed in char data.\'),this.pushAttrib(this.name,this.text),this.name=this.text="",t===x?this.openTag():this.state=y}}sCloseTag(){let t=this.captureNameChars();t===x?this.closeTag():_(t)?this.state=Ue:t!==p&&this.fail("disallowed character in closing tag.")}sCloseTagSawWhite(){switch(this.skipSpaces()){case x:this.closeTag();break;case p:break;default:this.fail("disallowed character in closing tag.")}}handleTextInRoot(){let{i:t,forbiddenState:s}=this,{chunk:i,textHandler:n}=this;t:for(;;)switch(this.getCode()){case N:{if(this.state=Y,n!==void 0){let{text:a}=this,r=i.slice(t,this.prevI);a.length!==0?(n(a+r),this.text=""):r.length!==0&&n(r)}s=b;break t}case O:this.state=$,this.entityReturnState=E,n!==void 0&&(this.text+=i.slice(t,this.prevI)),s=b;break t;case v:switch(s){case b:s=Lt;break;case Lt:s=rt;break;case rt:break;default:throw new Error("impossible state")}break;case x:s===rt&&this.fail(\'the string "]]>" is disallowed in char data.\'),s=b;break;case A:n!==void 0&&(this.text+=`${i.slice(t,this.prevI)}\n`),t=this.i,s=b;break;case p:n!==void 0&&(this.text+=i.slice(t));break t;default:s=b}this.forbiddenState=s}handleTextOutsideRoot(){let{i:t}=this,{chunk:s,textHandler:i}=this,n=!1;t:for(;;){let a=this.getCode();switch(a){case N:{if(this.state=Y,i!==void 0){let{text:r}=this,o=s.slice(t,this.prevI);r.length!==0?(i(r+o),this.text=""):o.length!==0&&i(o)}break t}case O:this.state=$,this.entityReturnState=E,i!==void 0&&(this.text+=s.slice(t,this.prevI)),n=!0;break t;case A:i!==void 0&&(this.text+=`${s.slice(t,this.prevI)}\n`),t=this.i;break;case p:i!==void 0&&(this.text+=s.slice(t));break t;default:_(a)||(n=!0)}}n&&(!this.sawRoot&&!this.reportedTextBeforeRoot&&(this.fail("text data outside of root node."),this.reportedTextBeforeRoot=!0),this.closedRoot&&!this.reportedTextAfterRoot&&(this.fail("text data outside of root node."),this.reportedTextAfterRoot=!0))}pushAttribNS(t,s){var i;let{prefix:n,local:a}=this.qname(t),r={name:t,prefix:n,local:a,value:s};if(this.attribList.push(r),(i=this.attributeHandler)===null||i===void 0||i.call(this,r),n==="xmlns"){let o=s.trim();this.currentXMLVersion==="1.0"&&o===""&&this.fail("invalid attempt to undefine prefix in XML 1.0"),this.topNS[a]=o,ot(this,a,o)}else if(t==="xmlns"){let o=s.trim();this.topNS[""]=o,ot(this,"",o)}}pushAttribPlain(t,s){var i;let n={name:t,value:s};this.attribList.push(n),(i=this.attributeHandler)===null||i===void 0||i.call(this,n)}end(){var t,s;this.sawRoot||this.fail("document must contain a root element.");let{tags:i}=this;for(;i.length>0;){let a=i.pop();this.fail(`unclosed tag: ${a.name}`)}this.state!==Dt&&this.state!==E&&this.fail("unexpected end.");let{text:n}=this;return n.length!==0&&((t=this.textHandler)===null||t===void 0||t.call(this,n),this.text=""),this._closed=!0,(s=this.endHandler)===null||s===void 0||s.call(this),this._init(),this}resolve(t){var s,i;let n=this.topNS[t];if(n!==void 0)return n;let{tags:a}=this;for(let r=a.length-1;r>=0;r--)if(n=a[r].ns[t],n!==void 0)return n;return n=this.ns[t],n!==void 0?n:(i=(s=this.opt).resolvePrefix)===null||i===void 0?void 0:i.call(s,t)}qname(t){let s=t.indexOf(":");if(s===-1)return{prefix:"",local:t};let i=t.slice(s+1),n=t.slice(0,s);return(n===""||i===""||i.includes(":"))&&this.fail(`malformed name: ${t}.`),{prefix:n,local:i}}processAttribsNS(){var t;let{attribList:s}=this,i=this.tag;{let{prefix:r,local:o}=this.qname(i.name);i.prefix=r,i.local=o;let c=i.uri=(t=this.resolve(r))!==null&&t!==void 0?t:"";r!==""&&(r==="xmlns"&&this.fail(\'tags may not have "xmlns" as prefix.\'),c===""&&(this.fail(`unbound namespace prefix: ${JSON.stringify(r)}.`),i.uri=r))}if(s.length===0)return;let{attributes:n}=i,a=new Set;for(let r of s){let{name:o,prefix:c,local:l}=r,m,C;c===""?(m=o==="xmlns"?M:"",C=o):(m=this.resolve(c),m===void 0&&(this.fail(`unbound namespace prefix: ${JSON.stringify(c)}.`),m=c),C=`{${m}}${l}`),a.has(C)&&this.fail(`duplicate attribute: ${C}.`),a.add(C),r.uri=m,n[o]=r}this.attribList=[]}processAttribsPlain(){let{attribList:t}=this,s=this.tag.attributes;for(let{name:i,value:n}of t)s[i]!==void 0&&this.fail(`duplicate attribute: ${i}.`),s[i]=n;this.attribList=[]}openTag(){var t;this.processAttribs();let{tags:s}=this,i=this.tag;i.isSelfClosing=!1,(t=this.openTagHandler)===null||t===void 0||t.call(this,i),s.push(i),this.state=E,this.name=""}openSelfClosingTag(){var t,s,i;this.processAttribs();let{tags:n}=this,a=this.tag;a.isSelfClosing=!0,(t=this.openTagHandler)===null||t===void 0||t.call(this,a),(s=this.closeTagHandler)===null||s===void 0||s.call(this,a),(this.tag=(i=n[n.length-1])!==null&&i!==void 0?i:null)===null&&(this.closedRoot=!0),this.state=E,this.name=""}closeTag(){let{tags:t,name:s}=this;if(this.state=E,this.name="",s===""){this.fail("weird empty close tag."),this.text+="</>";return}let i=this.closeTagHandler,n=t.length;for(;n-- >0;){let a=this.tag=t.pop();if(this.topNS=a.ns,i?.(a),a.name===s)break;this.fail("unexpected close tag.")}n===0?this.closedRoot=!0:n<0&&(this.fail(`unmatched closing tag: ${s}.`),this.text+=`</${s}>`)}parseEntity(t){if(t[0]!=="#"){let i=this.ENTITIES[t];return i!==void 0?i:(this.fail(this.isName(t)?"undefined entity.":"disallowed character in entity name."),`&${t};`)}let s=NaN;return t[1]==="x"&&/^#x[0-9a-f]+$/i.test(t)?s=parseInt(t.slice(2),16):/^#[0-9]+$/.test(t)&&(s=parseInt(t.slice(1),10)),this.isChar(s)?String.fromCodePoint(s):(this.fail("malformed character entity."),`&${t};`)}};L.SaxesParser=ht});var qt=te($t(),1),Je=128,Ye=1e5,Xt=1e3,Ut=new Map([["failure","failed"],["error","error"],["skipped","skipped"],["aborted","aborted"]]),Ze=new Map([["passed","passed"],["pass","passed"],["success","passed"],["failed","failed"],["fail","failed"],["failure","failed"],["error","error"],["aborted","aborted"],["cancelled","aborted"],["canceled","aborted"],["skipped","skipped"],["skip","skipped"],["ignored","skipped"],["notrun","skipped"],["disabled","skipped"],["suppressed","skipped"]]),Vt=new Set(["properties","system-out","system-err","attachments"]),ts=["error","failed","unknown","aborted","skipped","passed"],es={failed:"failures",error:"errors",skipped:"skipped",aborted:"aborted"};function ss(e,t,s){if(e===void 0)return null;let i=e.trim();return/^[+]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?$/i.test(i)&&Number.isFinite(Number(i))?Number(i):(s("invalid-time",t,"Expected a finite, non-negative number of seconds."),null)}function Wt(e,t,s){let i=e.local==="testsuite"?e.attributes.name?.value:void 0,n=t?.path||"";return{kind:"suite",line:s,path:i&&n?n+" / "+i:i||n,attributes:e.attributes,counts:{tests:0,failures:0,errors:0,skipped:0,aborted:0}}}function is(e,t,s){for(let[i,n]of Object.entries(e.counts)){t&&(t.counts[i]+=n);let a=e.attributes[i]?.value.trim();a!==void 0&&(!/^\\d+$/.test(a)||!Number.isSafeInteger(Number(a))?s("invalid-count",e.line,"Invalid suite count for "+i+"."):Number(a)!==n&&s("count-mismatch",e.line,"Declared "+i+" = "+Number(a)+", counted "+n+" in this subtree."))}}function ns(e,t,s,i,n){let a=e.name?.value??"";a.trim()||n("missing-name",s,"Test case has no usable name.");let r=new Set;for(let o of["status","result","outcome","success","passed"]){let c=e[o]?.value.trim().toLowerCase();if(c===void 0)continue;if(o==="success"||o==="passed"){c==="true"||c==="false"?r.add(c==="true"?"passed":"failed"):(r.add("unknown"),n("unknown-status",s,"Expected a boolean test case "+o+" attribute."));continue}if(c==="run"||c==="completed")continue;let l=Ze.get(c);l||n("unknown-status",s,"Unrecognized test case "+o+" attribute."),r.add(l??"unknown")}return{kind:"case",outcomes:r,rerun:null,record:{source:t,line:s,suite:i,classname:e.classname?.value??"",name:a,file:e.file?.value??"",time:ss(e.time?.value,s,n),status:"unknown",retries:0}}}function as(e,t,s,i){if(!Vt.has(t)){if(e.kind==="case"){if(Ut.has(t)){e.outcomes.add(Ut.get(t));return}if(t==="flakyFailure"||t==="flakyError"){e.record.retries++;return}if(t==="rerunFailure"||t==="rerunError"){e.record.retries++,t==="rerunError"?e.rerun="error":e.rerun??="failed";return}e.outcomes.add("unknown")}i("unknown-element",s,"Unrecognized direct child of a test "+e.kind+".")}}function rs(e,t,s){let{record:i,outcomes:n,rerun:a}=e;a&&!n.has("failed")&&!n.has("error")&&n.add(a),n.size>1&&s("ambiguous-status",i.line,"Conflicting test outcomes. Kept the most severe one."),i.status=ts.find(o=>n.has(o))??"passed",t.counts.tests++;let r=es[i.status];return r&&t.counts[r]++,i}function zt({name:e,xml:t}){if(typeof e!="string"||typeof t!="string")throw new TypeError("Expected a report name and XML text.");if(/[\\uD800-\\uDFFF]/u.test(t))throw new Error("Invalid XML Unicode text.");let s=[],i=[],n=[],a=new qt.SaxesParser({xmlns:!0}),r=1,o=1,c;function l(h){throw c=h,new Error(h)}function m(h,d,T){i.length<Xt?i.push({code:h,source:e,line:d,message:T}):i.at(-1).code!=="warnings-truncated"&&(i[Xt-1]={code:"warnings-truncated",source:e,line:d,message:"Additional warnings for this report were omitted."})}a.on("doctype",()=>l("DOCTYPE and DTD declarations are not allowed.")),a.on("xmldecl",h=>{h.version!=="1.0"&&l("Only XML 1.0 is supported."),h.encoding&&!/^utf-?8$/i.test(h.encoding)&&l("Only UTF-8 is supported.")});function C(h){let d=n.at(-1);d?.kind==="case"&&!d.outcomes.has("unknown")&&/\\S/.test(h)&&(d.outcomes.add("unknown"),m("unknown-status",d.record.line,"Unexpected text directly inside a test case."))}a.on("text",C),a.on("cdata",C),a.on("opentagstart",()=>{n.length>=Je&&l("XML depth exceeds 128 elements."),r=a.line-(a.column===0?1:0)}),a.on("opentag",h=>{let d=n.at(-1),T=h.local==="testsuite"||h.local==="testsuites";d||(T||l("Expected a JUnit testsuite or testsuites root."),o=r),d?.kind==="ignored"?(d.opaqueWrapper&&(T||h.local==="testcase")&&l("Found a JUnit record inside an unsupported wrapper at line "+r+"."),n.push({kind:"ignored",opaqueWrapper:d.opaqueWrapper})):h.local==="testcases"&&d?.kind==="suite"?n.push(Wt(h,d,r)):T?(d?.kind==="case"&&l("Unexpected JUnit suite inside a test case."),n.push(Wt(h,d,r))):h.local==="testcase"?(d.kind!=="suite"&&l("Unexpected nested JUnit test case."),s.length>=Ye&&l("Report exceeds 100000 test cases."),n.push(ns(h.attributes,e,r,d.path,m))):(as(d,h.local,r,m),n.push({kind:"ignored",opaqueWrapper:d.kind==="suite"&&!Vt.has(h.local)}))}),a.on("closetag",()=>{let h=n.pop(),d=n.at(-1);h.kind==="suite"&&is(h,d,m),h.kind==="case"&&s.push(rs(h,d,m))});try{a.write(t).close()}catch{throw new Error(c??"Invalid XML near line "+a.line+".")}return s.length===0&&m("empty-report",o,"Report contains no test cases."),{cases:s,warnings:i}}var S=Object.freeze({files:256,perFile:3e7,total:1e8,cases:1e5}),H=e=>e.status==="failed"||e.status==="error";function Qt(e,{key:t="class"}={}){if(!Array.isArray(e)||!e.length||e.length>S.files)throw new Error("Supply 1 to 256 JUnit files.");let s=new TextEncoder,i=0,n=0,a=[],r=[],o=[],c=new Set;for(let l of e){if(!l||typeof l.name!="string"||!l.name.trim()||typeof l.xml!="string")throw new TypeError("Each input needs a source name and an XML string.");if(c.has(l.name))throw new Error("Duplicate source label: "+l.name);c.add(l.name);let m=s.encode(l.xml).length;if(i+=m,m>=S.perFile||i>=S.total)throw new Error("JUnit input exceeds size limits.");let C;try{C=zt(l)}catch(h){throw new Error(l.name+": "+h.message,{cause:h})}if(a.length+C.cases.length>S.cases)throw new Error("More than 100,000 cases.");o.push({name:l.name,count:C.cases.length});for(let h of C.cases){if(n+=h.suite.length+h.source.length+h.name.length+h.classname.length+h.file.length,n>16e6)throw new Error("Expanded metadata exceeds 16 million characters.");a.push(h)}for(let h of C.warnings)r.push(h)}return os({sources:o,cases:a,warnings:r},t)}function os({sources:e,cases:t,warnings:s},i="class"){if(!["class","name"].includes(i))throw new Error("Key must be class or name.");let n=new Map,a={total:t.length,groups:0,hidden:0,masked:0,failures:0,aborted:0,unknown:0,warnings:s.length,ignored:0,retries:0,sensitive:0};t.forEach((o,c)=>{let l=i==="class"?JSON.stringify([o.classname,o.name]):o.name;n.has(l)||n.set(l,[]),n.get(l).push(c),H(o)&&a.failures++,o.status==="aborted"&&a.aborted++,o.status==="unknown"&&a.unknown++,a.retries+=o.retries});let r=[];for(let o of n.values()){if(o.length<2)continue;let c=o.slice(1).filter(d=>H(t[d])).length,l=c>0&&!H(t[o[0]]);a.ignored+=o.length-1,a.hidden+=c,l&&a.masked++;let m=new Set,C=H(t[o[0]]),h=null;for(let d of o){let T=t[d];if(!m.has(T.source)&&(m.add(T.source),H(T)!==C)){h=d;break}}h!==null&&a.sensitive++,r.push({indices:o,hidden:c,masked:l,witness:h})}return r.sort((o,c)=>Number(c.masked)-Number(o.masked)||c.hidden-o.hidden||o.indices[0]-c.indices[0]),a.groups=r.length,{version:1,key:i,sources:e,summary:a,cases:t,groups:r,warnings:s}}self.onmessage=async({data:e})=>{try{let t=[],s=0;if(e.length>S.files)throw new Error("Supply up to 256 files.");let i=new Set;for(let n of e){if(n.size>=S.perFile||(s+=n.size||0)>=S.total)throw new Error("File size must be < 30 MB per file and < 100 MB in total.");let a=n.xml??new TextDecoder("utf-8",{fatal:!0}).decode(await n.arrayBuffer()),r=n.name;for(let o=2;i.has(r);o++)r=o+"/"+n.name;i.add(r),t.push({name:r,xml:a})}self.postMessage({report:Qt(t)})}catch(t){self.postMessage({error:t.message||"Invalid input"})}};})();\n'],{type:"text/javascript"})),_,d,X,ve=!0,rt="class",$="groups",O=0,V,nt=null,I=0,L=25,Ae=()=>_.sources.map(e=>e.name);function De(){document.documentElement.lang=at?"zh-CN":"en",u("privacy").innerHTML=F("lock",15)+o("Processed locally","仅在本机处理"),u("lang").textContent=o("中文","English"),u("help").innerHTML=F("help")+o("Guide","使用指南"),u("heading").textContent=o("Report preflight","测试报告检查"),u("export").innerHTML=F("download")+o("Export","导出"),u("import").innerHTML=F("plus")+o("Open XML","打开 XML"),u("foot").textContent=o("Drop JUnit XML files anywhere to replace this run.","把 JUnit XML 文件拖到页面上即可替换本次报告。"),u("searchicon").innerHTML=F("search",16),u("search").placeholder=o("Filter results…","筛选结果…"),u("search").setAttribute("aria-label",u("search").placeholder),document.querySelector(".drop").textContent=o("Drop to inspect XML","松开鼠标检查 XML")}function Ht(e,t=!1){u("notice").textContent=e,u("notice").className=t?"errorMsg":""}function Ct(e,t=!1){if(!e.length)return;X&&X.terminate(),Ht(o("Reading files locally…","正在本地读取…")),u("export").disabled=!0,X=new Worker(Os);let s=()=>{X.terminate(),X=null,u("export").disabled=!_},i=n=>{s(),Ht(n+(_?o(" Previous results remain below."," 下方保留上次的检查结果。"):""),!0)};X.onerror=()=>i(o("Could not load the XML worker.","无法加载 XML 解析器。")),X.onmessage=({data:n})=>{if(n.error){i(o("Could not import. ","导入失败。")+n.error);return}s(),_=n.report,ve=t,rt="class",u("export").disabled=!1,Ht(""),mt()},X.postMessage(e)}function mt(){d=we(_,rt),V=null,$=d.groups.length?"groups":d.warnings.length?"warnings":"cases",O=0,u("search").value="",Ne()}function Ne(){if(De(),!d)return;let e=d.summary;u("sample").textContent=ve?o("Sample data","示例数据"):o("Local files","本地文件"),u("metrics").innerHTML=`<h2 id="overview">${o("Failures at risk","可能漏报的失败记录")}</h2>
+   <div class="big ${e.hidden?"risk":""}">${S(e.hidden)}<span> / ${S(e.failures)}</span></div>
+   <p>${e.hidden?o(`${S(e.masked)} duplicate groups start with a non-failing result and contain a later failure.`,`有 ${S(e.masked)} 组重名用例的第一条没有报错，后面却有失败。`):o("No failures follow an earlier result with the same key.","同名用例中没有排在首条之后的失败记录。")}</p>
+   <div class="stats">${[[e.total,o("Records","原始记录")],[e.groups,o("Duplicate groups","重名组")],[e.aborted,o("Aborted","中止")],[e.retries,o("Retry markers","重试标记")]].map(([t,s])=>`<div><b>${S(t)}</b>${s}</div>`).join("")}</div>`,u("chart").innerHTML=`<div class="chartTop"><h2>${o("Merge simulation","合并模拟")}</h2><span>${o("First result wins","仅保留首条")}</span></div>${Ps(e)}`,u("settings").innerHTML=`<div class="settingHead">
+      <h2>${o("File order","文件顺序")} <small>${_.sources.length}</small></h2>
+      <button class="quiet reset" data-act="reset">${F("reset",15)}${o("Reload sample","重载示例")}</button>
+      <div class="grow"></div><label for="rule">${o("Match by","匹配规则")}</label>
+      <select id="rule"><option value="class">classname + name</option><option value="name">${o("name only","仅 name")}</option></select></div>
+    <div class="files">${_.sources.map((t,s)=>`<div class="file" data-index="${s}">
+    <span class="idx">${String(s+1).padStart(2,"0")}</span><span class="filename" title="${Z(t.name)}">${Z(t.name)}</span>
+    <span class="fileN">${S(t.count)}</span>
+    ${j("prev","left",o("Move earlier","前移"),s===0)}
+    ${j("next","right",o("Move later","后移"),s===_.sources.length-1)}</div>`).join("")}</div>
+    ${e.sensitive?`<div class="orderTip">${F("reset",14)} ${o(`File order can change the visible outcome in ${e.sensitive} groups. Open a group to try it.`,`有 ${e.sensitive} 组用例会因文件顺序不同而改变显示的成败结果。点开重名组即可验证。`)}</div>`:""}`,u("rule").value=rt,u("rule").onchange=()=>{rt=u("rule").value,mt(),u("rule").focus()},xt()}function Ps(e){let t=[[e.total-e.ignored,"#315cdb","#b6caff",o("Kept","保留记录")],[e.ignored-e.hidden,"#8490a6","#d9dfe9",o("Other ignored","忽略的其他记录")],[e.hidden,"#db4c28","#ffc2ae",o("Failures at risk","可能漏报的失败")]],s=30,i=t.map(([r,l,a,c],h)=>{let g=[38,98,158][h],x=e.total?r/e.total*136:0,T=102,w=328,N=x*.43,P=g-N/2,ot=`<path d="${`M${T} ${s} C210 ${s} 230 ${P} ${w} ${P} v${N} C230 ${P+N} 210 ${s+x} ${T} ${s+x}Z`}" fill="${a}"/><rect x="${T-6}" y="${s}" width="7" height="${x}" fill="${l}"/>
+    <rect x="${w}" y="${g-Math.max(6,N)/2}" width="7" height="${Math.max(6,N)}" rx="2" fill="${l}"/>
+    <text x="367" y="${g+5}">${c}</text><text x="546" text-anchor="end" y="${g+6}" style="font-weight:700;font-size:19px;fill:${h===2&&r?l:"#172335"}">${S(r)}</text>`;return s+=x,ot}).join("");return`<svg viewBox="0 0 552 196" role="img" aria-label="${t.map(([r,,,l])=>l+" "+r).join(" / ")}">
+   <path d="M367 67H546M367 130H546" stroke="#e3e8f0"/>
+   <text x="2" y="94" style="font-size:22px;font-weight:700;fill:#172335">${S(e.total)}</text>
+   <text x="2" y="117">${o("Input","合计")}</text>${i}</svg>`}function xt(){let e=new Set(d.groups.flatMap(a=>a.indices.slice(1).filter(c=>B(d.cases[c])))),t=d.cases.map((a,c)=>c).filter(a=>e.has(a)||["aborted","unknown"].includes(d.cases[a].status)),s={groups:[o("Duplicates","重名组"),d.groups.length],inspect:[o("At risk","需要检查"),t.length],cases:[o("All records","全部记录"),d.cases.length],warnings:[o("Warnings","格式警告"),d.warnings.length]};u("tabs").innerHTML=Object.entries(s).map(([a,[c,h]])=>gt("tab",`${c}<small>${S(h)}</small>`,`data-key="${a}" aria-pressed="${a===$}"`,"tab")).join("");let i=u("search").value.toLowerCase().trim(),n=a=>[a.source,a.suite,a.file,a.name,a.classname,a.status,a.message,a.code].some(c=>c?.toLowerCase().includes(i)),r=$==="groups"?d.groups.map((a,c)=>c):$==="warnings"?d.warnings.map((a,c)=>c):$==="inspect"?t:d.cases.map((a,c)=>c);i&&(r=r.filter(a=>$==="groups"?d.groups[a].indices.some(c=>n(d.cases[c])):n($==="warnings"?d.warnings[a]:d.cases[a])));let l=r.slice(O*L,(O+1)*L);u("rows").innerHTML=l.map(a=>{if($==="warnings"){let h=d.warnings[a];return`<div class="warning">${F("flag")}<div><b>${Z(h.code)}</b> · ${R(h.source)}:${h.line}<p>${Z(h.message)}</p></div></div>`}if($==="groups"){let{indices:h,hidden:g}=d.groups[a],x=d.cases[h[0]],T=h.slice(0,3).map(w=>Xt(d.cases[w].status)).join(F("arrow",13));return`<button class="record" data-act="group" data-group="${a}">
+        <span class="test"><b>${Ut(x)}</b><span>${rt==="class"?R(x.classname)||"—":o("name only","仅按名称")} · ${h.length} ${o("records","条记录")}</span></span>
+        <span class="sequence">${T}${h.length>3?" +"+(h.length-3):""}</span>
+        <span class="tail ${g?"red":""}">${g?F("flag",15)+S(g)+o(" at risk"," 条可能漏报"):o("No hidden failure","无漏报失败")}</span>${F("right",17)}</button>`}let c=d.cases[a];return`<div class="record single"><span class="test"><b>${Ut(c)}</b>
+      <span>${R(c.classname)||"—"} · ${R(c.suite)}</span></span>
+      <span class="sequence">${Xt(c.status)} ${e.has(a)?F("flag",15):""}${c.retries?" ↻ "+c.retries:""}</span>
+      <span class="tail mono">${R(c.source)}:${c.line}</span>
+      <span class="mono duration">${c.time===null?"—":c.time+"s"}</span></div>`}).join("")||`<div class="empty">${F(i?"search":"check",23)}${i?o("No matching records","没有匹配的记录"):o("Nothing to show in this view.","本页没有记录。")}</div>`,u("pager").innerHTML=r.length>L?j("back","left",o("Previous page","上一页"),O===0)+`${O+1} / ${Math.ceil(r.length/L)}`+j("more","right",o("Next page","下一页"),(O+1)*L>=r.length):""}function qt(e,t){u("modalBody").innerHTML=`<div class="modalTitle"><h2 id="dialogTitle">${e}</h2>
+    ${j("close","close",o("Close","关闭"))}</div>${t}`,u("modal").open||u("modal").showModal(),u("modal").scrollTop=0}function Bt(){let e=d.groups[nt].indices,{witness:t}=d.groups[nt],s=t===null?"":gt("flip",F("reset")+o("Move first to flip this result","移至首位，验证结果变化")+" · "+R(d.cases[t].source),"","flip");V??=Pt(d);let i=e.slice(I*L,(I+1)*L).map((n,r)=>{let l=d.cases[n],a=I===0&&r===0;return`<div class="trace">
+      <div>${Xt(l.status)} <strong>${a?o("Kept","模拟保留"):o("Ignored","模拟忽略")}</strong> <span>${R(l.source)}:${l.line}</span></div>
+      <p>${R(l.suite)} · ${R(l.classname)||"—"} · ${l.time===null?"—":l.time+"s"}</p>
+      <code>${o("Exported name","副本中的名称")} → ${Z(V.mapping[n].normalized.name)}</code>
+    </div>`}).join("");qt(Ut(d.cases[e[0]]),`<p>${o("This simulation keeps the first result. The exported XML keeps every row with a unique name.","模拟合并只保留首条。导出的 XML 副本会给每条记录一个唯一名称，保留全部记录。")}</p>${s}${i}`+(e.length>L?j("older","left",o("Previous","上一页"),I===0)+` ${I+1} / ${Math.ceil(e.length/L)} `+j("newer","right",o("Next","下一页"),(I+1)*L>=e.length):""))}function Hs(){V??=Pt(d);let e=new Set(V.mapping.map(t=>t.normalized.name));qt(o("Export results","导出结果"),`<p>${o("The secondary XML flattens suites, removes messages and logs, converts aborted to skipped and unknown to error. Keep the originals.","XML 副本会合并为单一套件，移除消息和日志，中止转为跳过，未知转为错误。请保留原始报告。")}</p>
+    <div class="confirm">${F("check")} ${S(e.size)} / ${S(d.summary.total)} ${o("unique output names","个唯一名称")}</div>
+    ${[["xml","normalized.xml",o("Secondary JUnit report","独立 JUnit 副本")],["map","mapping.json",o("Original → exported records","原始记录与副本的映射")],["md","preflight.md",o("Markdown summary","Markdown 摘要")],["json","audit.json",o("Full audit metadata","完整检查数据")]].map(([t,s,i])=>gt("save",`<span>${s}<small>${i}</small></span>${F("download")}`,`data-kind="${t}" data-file="${s}"`,"save")).join("")}
+    <p>${o("Names and paths may be sensitive. Review all files before sharing.","名称与路径可能包含敏感信息，分享前请检查文件内容。")}</p>`)}function Bs(){qt(o("How to read this report","怎样看这份报告"),`<h3>01 · ${o("Import","导入")}</h3>
+    <p>${o("Open or drop up to 256 UTF-8 JUnit XML files. Files stay in memory in this tab. Reload to clear them. Limits: each under 30 MB, total under 100 MB, 100,000 cases.","打开或拖入最多 256 个 UTF-8 JUnit XML 文件。数据在本标签页内处理，刷新即可清除。单文件小于 30 MB，合计小于 100 MB，最多 10 万条记录。")}</p>
+    <h3>02 · ${o("Model a merge","模拟合并")}</h3>
+    <p>${o("Choose how your viewer identifies a test, then use the arrows to match file order. Later records with the same key are counted as ignored. This estimates risk. CI tools vary. The original test command still decides whether tests passed.","选择识别同一用例的规则，用箭头调整文件顺序。模拟器把相同键的后续记录视作被忽略。不同 CI 的实际合并行为可能有差异。保留测试命令的真实退出状态。")}</p>
+    <h3>03 · ${o("Investigate","核对")}</h3>
+    <p>${o("Open a duplicate group for file and line numbers. At risk includes later failures and errors, plus all aborted or unknown outcomes. Retry markers count XML elements, not separate cases.","点击重名组查看文件和行号。“需要检查”列出后续失败或错误、所有中止与未知记录。重试标记统计 XML 标签，不单独计为测试。")}</p>`)}function Xs({kind:e,file:t}){let s=e==="xml"?V.xml:e==="md"?be(d):JSON.stringify(e==="map"?V.mapping:d,null,2),i=URL.createObjectURL(new Blob([s],{type:"application/octet-stream"})),n=document.createElement("a");n.href=i,n.download=t,n.click(),setTimeout(()=>URL.revokeObjectURL(i),1e4)}u("import").onclick=()=>u("picker").click();u("picker").onchange=e=>{Ct([...e.target.files]),e.target.value=""};u("export").onclick=Hs;u("lang").onclick=()=>{at=!at,Ne()};u("help").onclick=Bs;u("search").oninput=()=>{O=0,xt()};u("modal").onclick=e=>{e.target===u("modal")&&u("modal").close()};document.addEventListener("click",e=>{let t=e.target.closest("button[data-act]");if(!t)return;let s=t.dataset.act;if(s==="reset"&&Ct(y,!0),s==="close"&&u("modal").close(),s==="save"&&Xs(t.dataset),s==="flip"){let i=d.cases[d.groups[nt].witness],n=Ae().indexOf(i.source);_.sources.unshift(..._.sources.splice(n,1)),_.cases.sort((r,l)=>+(l.source===i.source)-+(r.source===i.source)),mt(),nt=d.groups.findIndex(r=>d.cases[r.indices[0]]===i),I=0,Bt()}if(s==="tab"&&($=t.dataset.key,O=0,xt(),document.querySelector('[aria-pressed="true"]').focus()),s==="group"&&(nt=Number(t.dataset.group),I=0,Bt()),(s==="older"||s==="newer")&&(I+=s==="older"?-1:1,Bt()),(s==="more"||s==="back")&&(O+=s==="more"?1:-1,xt(),u("detail").scrollIntoView()),s==="prev"||s==="next"){let i=Number(t.closest(".file").dataset.index),n=i+(s==="prev"?-1:1);[_.sources[i],_.sources[n]]=[_.sources[n],_.sources[i]];let r=new Map(Ae().map((a,c)=>[a,c]));_.cases.sort((a,c)=>r.get(a.source)-r.get(c.source)),mt();let l=document.querySelector(`.file[data-index="${n}"]`);l.scrollIntoView({block:"nearest",inline:"nearest"}),l.querySelector("button:enabled")?.focus()}});var Wt=document.querySelector(".drop");document.addEventListener("dragover",e=>{e.preventDefault(),u("modal").open||(Wt.hidden=!1)});document.addEventListener("dragleave",e=>{e.relatedTarget||(Wt.hidden=!0)});document.addEventListener("drop",e=>{e.preventDefault(),Wt.hidden=!0,u("modal").open||Ct([...e.dataTransfer.files])});De();Ct(y,!0);})();
+</script>
+<!--
+MIT License
+
+Copyright (c) 2026 Caseferry contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+saxes 6.0.0 (https://github.com/lddubeau/saxes/blob/v6.0.0/LICENSE)
+
+The ISC License
+
+Copyright (c) Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+====
+
+The following license is the one that governed sax, from which saxes
+was forked. Isaac Schlueter is not *directly* involved with saxes so
+don't go bugging him for saxes issues.
+
+The ISC License
+
+Copyright (c) Isaac Z. Schlueter and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+====
+
+`String.fromCodePoint` by Mathias Bynens is no longer used, but it can
+still be found in old commits. It was once used according to terms of
+MIT License, as follows:
+
+    Copyright Mathias Bynens <https://mathiasbynens.be/>
+
+    Permission is hereby granted, free of charge, to any person obtaining
+    a copy of this software and associated documentation files (the
+    "Software"), to deal in the Software without restriction, including
+    without limitation the rights to use, copy, modify, merge, publish,
+    distribute, sublicense, and/or sell copies of the Software, and to
+    permit persons to whom the Software is furnished to do so, subject to
+    the following conditions:
+
+    The above copyright notice and this permission notice shall be
+    included in all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+    EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+    MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+    NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+    LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+    OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+    WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+xmlchars 2.2.0 (bundled LICENSE)
+
+Copyright Louis-Dominique Dubeau and contributors to xmlchars
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+-->
+</body>
+</html>
